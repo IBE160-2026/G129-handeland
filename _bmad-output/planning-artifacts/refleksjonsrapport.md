@@ -4,6 +4,7 @@
 ARBEIDSUTKAST 28.11.2026.
 Fakta og beskrivelser er fylt ut av Claude Code ut fra repoet. Alt merket ✍️ er din egen refleksjon og står tomt med vilje.
 Linjene som starter med «> 📎 Underlag:» peker på råstoff i repoet. Slett dem før levering.
+Samlet oversikt over kildene per del: kildekart-refleksjonsrapport.md.
 Les gjennom faktadelene også: de er skrevet i din stemme, men det er du som står for dem.
 -->
 
