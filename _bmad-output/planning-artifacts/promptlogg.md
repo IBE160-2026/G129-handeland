@@ -12,7 +12,7 @@ Hver prompt jeg har skrevet til Claude Code i IBE160-prosjektet, **ordrett**, me
 
 Systemmeldinger fra verktøyet og innholdet i vedlegg er utelatt; lange innlimte tekster er kortet ned. Nøkler og passord fjernes automatisk.
 
-**575 prompter i 56 økter**, 2026-09-17 til 2026-11-28.
+**579 prompter i 56 økter**, 2026-09-17 til 2026-11-28.
 
 ---
 
@@ -3701,3 +3701,30 @@ Systemmeldinger fra verktøyet og innholdet i vedlegg er utelatt; lange innlimte
 
 > Hei, jeg har vært syk, og ligger derfor bak mtp. kodefrys, men innleveringsfristen er 15. desember, så det bør gå fint. Vi prøver likevel forholde oss til den opprinnelige innleveringsfristen.
 > Jeg vil ta det som trengs gjøres for kodefrys nå. Gi meg en gjennomgang.
+
+**10:53**
+
+> Skjermlesertest gjennomført og godkjent. Kjør på med det andre
+
+**12:52**
+
+> Betyr kodefrysen at nå er det for seint å endre på noe
+
+**12:53**
+
+> En ting jeg kjente på nå når jeg leste en tekst, var at jeg kunne tenkt meg at "fagordene" ble lagt litt lenger ut mot siden, og at sleve teksten ble litt bredere
+
+**13:35**
+
+> Jupp, kjør på!
+
+<details><summary>Commits i økta (6)</summary>
+
+- `d7ff235` Promptlogg oppdatert (hook)
+- `59cbcc6` Kontrollrunde før kodefrys: npm test 806/806, demotest 3/3, tilgjengelighet 656/656, README 9/9
+- `36c517c` Refleksjonsrapport: utkast etter emnets mal, fakta fylt ut og refleksjonen åpen
+- `b5b8b2d` Logg: kodefrys
+- `8bc1918` Logg: kodefrys (issues.md)
+- `3fd539e` fix: linjelengden i lesevisningen holder seg i alle tekststørrelser, og fagordene står mot høyre kant
+
+</details>
