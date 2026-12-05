@@ -104,7 +104,7 @@ er fjernet («ingen konto uten bekreftelse»).
 Del 3-test **C** (feil passord på rad) bør gjøres på nytt etter utrullingen,
 siden telleren er byttet ut.
 
-- Hva jeg tenker om resultatet: 
+- Hva jeg tenker om resultatet: Jeg syns det ble bra. Det kommuniserer tydelig til bruker at hen må forholde seg til noen vilkår, og "tvinger" den til å lese både om behandlig og rettigheter. Det føles ut som en sikkerhet for meg, at brukeren også forplikter seg til noe. 
 
 ### Utvidet 23.11.2026 — innloggingssperre med nedtelling
 
