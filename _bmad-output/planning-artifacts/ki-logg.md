@@ -509,9 +509,41 @@ Under arbeidet kom det fram at telleren for innloggingsforsøk lagret IP-adresse
 
 ---
 
-## Status mot FR-38, per 19. november
+## 2026-11-24 — METODE: bolk 5 og utrullingen overlatt til KI over natten
 
-Tjueseks oppføringer der KI-forslaget ble forkastet, vesentlig endret, ikke godtatt uten uavhengig kontroll, eller der et funn om verktøyet eller om metoden kom ut av arbeidet:
+**Verktøy:** Claude Code (Claude Opus 5.5), BMAD (bmad-build), underagenter til bygging og gjennomgang.
+
+**Hva jeg ba om:** kl. 00:00: «Jeg går og legger meg nå. Kan du godkjenne alt videre som har med bolk 5 å gjøre, og deretter rulle ut både bolk 4 og 5?» Bolk 4 (Samlinger på stor skjerm, dra og slipp) var bygget mens jeg var våken. Bolk 5 (arbeidsbordet gruppert etter Mappe) var ikke startet.
+
+**Hva som kom tilbake:** Bolk 5 ble spesifisert, bygget og gjennomgått i tre lag (blind, kanttilfeller, verifiseringshull) uten at jeg så noe av det, og rullet ut sammen med bolk 4 (main = `002b6ab`). Ingen migrasjon. Om morgenen gikk jeg gjennom en sjekkliste på 25 punkter i prod med mus, skjermleser og iPhone: 20 OK, 2 ikke testet, og 3 feilet. Draget startet fra knappene på raden og flyttet raden, en tekstlenke havnet i søkefeltet, og fokusringen synes ikke etter museklikk. Alle tre hadde gått gjennom gjennomgangene og full sjekk (npm test, tilgjengelighet, demotest). De ble rettet i bolk 6 sammen med seks designønsker fra testen, og jeg godkjente dem på nytt i prod.
+
+**Hva jeg gjorde:** 
+
+**Begrunnelse:** 
+
+**Spor:** promptlogg 2026-11-24 kl. 00:00 · sesjonslogg 991 · commit `0b3119f` (bolk 4), `50fd9d3` (bolk 5), `5830333` og `2fa5ff2` (bolk 6) · sjekklisten: <https://claude.ai/artifact/2nMKkqxjqbmJDr4gjZX4X9>
+
+---
+
+## 2026-11-28 — FANGET VED MÅLING: agentens anslag for lesebredden var feil
+
+**Verktøy:** Claude Code (Claude Opus 5.5), Playwright mot appen i testmodus.
+
+**Hva jeg ba om:** «En ting jeg kjente på nå når jeg leste en tekst, var at jeg kunne tenkt meg at "fagordene" ble lagt litt lenger ut mot siden, og at selve teksten ble litt bredere.»
+
+**Hva som kom tilbake:** Agenten anslo at teksten var for smal, om lag 60 tegn per linje mot kravet på om lag 70 (PRD §5, FR-12), og foreslo å rette linjelengden. Før endringen ble bredden målt i nettleseren: teksten var alltid 664 px, og Normal ga om lag **77** tegn, ikke 60. Stor ga 66 og Ekstra stor 42. Anslaget bygget på at `70ch` betyr 70 tegn, men `ch` er bredden av «0», og et vanlig tegn i brødteksten er smalere, så 70ch ga om lag 95 tegn. Agenten sa fra om feilen og spurte på nytt før noe ble endret. Løsningen ble en linjelengde i em (37 em, om lag 77 tegn på alle størrelser), fagordene mot høyre kant, og fagordlisten under teksten på Ekstra stor.
+
+**Hva jeg gjorde:** 
+
+**Begrunnelse:** 
+
+**Spor:** promptlogg 2026-11-28 · sesjonslogg 990 · `tekst/leseinnstillinger.ts`, `app/tekst/[id]/lesing/page.tsx` · commit `3fd539e`, main `611675d`
+
+---
+
+## Status mot FR-38, per 28. november
+
+Tjueåtte oppføringer der KI-forslaget ble forkastet, vesentlig endret, ikke godtatt uten uavhengig kontroll, eller der et funn om verktøyet eller om metoden kom ut av arbeidet:
 
 | # | Oppføring | Type |
 |---|---|---|
@@ -541,6 +573,8 @@ Tjueseks oppføringer der KI-forslaget ble forkastet, vesentlig endret, ikke god
 | 24 | AD-6 som byggtest | Avvik mellom arkitektur og kode, rettet utover kravet |
 | 25 | Mapper tatt inn igjen, i en lett variant | Egen beslutning snudd for andre gang; KI-forslaget avgrenset slik at ingen ny måling trengs |
 | 26 | Vilkår og aldersgrense: avtale framfor samtykke, 15 år framfor 13 | KI-utkast omskrevet og godkjent; aldersgrensen er utviklerens eget valg, og arbeidet avdekket en lovnad koden ikke holdt (kodefunn 28) |
+| 27 | Bolk 5 og utrullingen overlatt til KI over natten | Metode: fullmakt uten innsyn; tre feil som gjennomgangene ikke fant, fanget ved egen prodtest |
+| 28 | Lesebredden: anslaget var feil | Feil i KI-anslag, fanget ved måling før endring |
 
 Minimumskravet på fem ble innfridd alt i planleggingsfasen (1–9). Implementasjonsfasen (10–15) har gitt en annen type oppføringer: færre forkastede råd, flere feil i KI-utdata som bare viste seg når jeg testet selv (12, 14), og én avgjørelse om å stoppe et arbeid som ikke ble bedre (15). Feil og svakheter i KI-generert kode føres for seg i [`kodefunn.md`](kodefunn.md), som har 28 funn per 20. november; FR-41 krever minst tre.
 
