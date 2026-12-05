@@ -151,7 +151,7 @@ krever at telleren virker. Nr. 1–11 og 13 ble oppdaget som før.
 
 Del 3-test **C** er beskrevet på nytt under, og bør gjøres etter utrullingen.
 
-- Hva jeg tenker om resultatet: 
+- Hva jeg tenker om resultatet: Jeg syns det ble en bedre sperre nå, hvor man ble stengt ute litt lenger ved feilforsøk. Det føles mer autentisk.
 
 ## Del 3 — tester i appen
 
