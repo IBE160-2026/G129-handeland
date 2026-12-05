@@ -163,24 +163,35 @@ Slik ble det håndtert: gullsett med fasit som jeg skrev selv, uavhengige gjenno
 - En ting som jeg har lært en del av, er å se hvordan KI stadig må formulere tester og mål for å se om noe er godt nok. Dette har både gått på ting som reliabilitet og validitet, men også brukergrensesnittet. Til dette hører det også at KI-en lager tester som jeg har måttet utføre, som den selv ikke kan vurdere. Det at den har en så klar tanke om hvilke svakheter den har, og at den da legger opp til å delegere oppgaver til meg for å løse dette, syns jeg er interessant. Generelt det å vurdere seg selv, og komme med innspill til når den skal bruke sub-agenter eller at jeg bør sette opp innsatsen, det syns jeg har vært spennende. Samlet sett vekker dette tillit til at den fungerer bra, siden den sier ifra når den "trenger støtte".
 
 **Kvalitet på koden:**
-- ✍️
+- Som sagt var KI-en den avgjørende driveren for alt som hadde med koding å gjøre, og det det er rart å skulle uttale seg om hvordan KI påvirket kodekvaliteten når jeg er en novise. Den gjorde alt mye bedre enn jeg noen gang kunne gjort det, men om det i seg selv vitner om kvalitet vet jeg ikke. Når det er sagt ser jeg  ingen grunn til at det skal være av lav kvalitet, og ut fra hva vi har lært så vil jeg tro at den har hevet kvaliteten drastisk ift. om mennesker skulle kodet dette. Den har jo funnet noen hull her-og-der, så det er jo ikke feilfritt, men det ville jo ikke et menneske vært heller. 
 
-> 📎 Forslag til kvalitet på koden, der KI selv fant eller foreslo forbedringer: (1) κ-metoden ble regnet ut for hånd før verktøyet ble skrevet, og KI så at den aldri kunne gi et positivt tall (KI-logg 2026-10-16, kodefunn 12). (2) KI-gjennomgangene av PRD-en fant krav som opphevet hverandre (FR-20/FR-21) og et vern som aldri kunne slå inn ([underlaget](underlag-refleksjonsrapport.md), «Kvalitetssikring som faktisk fant feil»). (3) En gjennomgangsagent fant at README-testen og tilgjengelighetssjekken var brutt (kodefunn 27). (4) Etter de overskrevne arkene ble målingene endret så de aldri skriver over et ark (kodefunn 25), og mutasjonstesten viser at testene merker når sikkerhetssjekkene ødelegges (14 av 14, [gjennomgang-innlogging.md](gjennomgang-innlogging.md)). Flere: kodefunn 15, 16 og 18. Motpunkt til 4.2: lesebredden (KI-logg 28), der KI var sikker og tok feil.
+Noen ting den har forbedret: 
 
-> 📎 Underlag: fremdriftsplanen (timeanslag og delingen mellom hva som kan delegeres og ikke), testtallene ved kodefrysen, gjennomgangene i bmad-build (KI-logg 2026-11-12).
+ - κ-metoden ble regnet ut for hånd før verktøyet ble skrevet, og KI så at den aldri kunne gi et positivt tall (KI-logg 2026-10-16, kodefunn 12). 
+ - KI-gjennomgangene av PRD-en fant krav som opphevet hverandre (FR-20/FR-21) og et vern som aldri kunne slå inn ([underlaget](underlag-refleksjonsrapport.md), «Kvalitetssikring som faktisk fant feil»). 
+ - En gjennomgangsagent fant at README-testen og tilgjengelighetssjekken var brutt (kodefunn 27). 
+ - Etter de overskrevne arkene ble målingene endret så de aldri skriver over et ark (kodefunn 25), og mutasjonstesten viser at testene merker når sikkerhetssjekkene ødelegges (14 av 14, [gjennomgang-innlogging.md](gjennomgang-innlogging.md)). 
 
 ### 4.2 Begrensninger og ulemper
+Det som jeg syns stikker seg aller mest frem som negativt er at det er lett å miste eierskap, og ansvars- og mestringsfølelse når man må lene seg på KI i så stor grad som jeg har gjort. I noen grad så går dette på mer selvrealiserende spørsmål, som "hva gjør det med skapergleden og dopaminrushet når man ikke har måttet jobbe like hardt for å få til noe", og hvordan vil dette da fortone seg i videre forming og utfoldelse. Men jeg merket også at jeg da til tider måtte ta  meg litt i nakkeskinnet for å være konstrert når ballen faktisk lå hos meg. Det var fort gjort å bare godkjenne ting blindt, stole på KI-ens forklaringer, og ikke sjekke kilder og grunnlag selv. Dette har jo etiske implikasjoner, hvor jeg ikke tar ansvar konsekvenser for det "jeg" skaper og som andre skal bruke. 
 
 **Kvalitet og pålitelighet:**
-- ✍️
+- For å prøve å bevare litt eierskap i denne prosessen har jeg stilt en del spørsmål underveis, og det har avslørt noen direkte feil i koden, og noen feil i regler, som har krevd mer presiseringer. 
+
+-Feil fasit i quizen (16.10). Jeg testet quiz v1 og meldte: «svaralternativet her misforstår teksten, og sier implisitt at rentene er det samme som terminbeløp. Det ligner på det som står i teksten, men det er jo en vesensforskjell.» Jeg  vurderte det som kritisk, fordi det kunne gi en elev en misoppfatning. Resultatet ble en ny prompt (v2) med krav om at det riktige alternativet skal bety det samme som teksten.
+
+- Telefontesten (9.–10.11). Jeg fant to feil i KI-skrevet kode: valgt morsmål ble ikke vist før siden ble lastet på nytt, og kort tekst fra bilde stoppet først etter lang venting. Det kom også en rekke svakheter i oppsett og brukervennlighet, hvor jeg påpekte at brukeropplevelsen er det jeg som kan si noe om. 
+
+- Fagsamtalen v1 (16.10). Jeg testet seks tilfeller og fant at et riktig svar ble vurdert som «delvis». Jeg fant også at trøsten «Det går fint å ikke vite, for avsnitt 7 beskriver …» knyttet trøsten til teksten, så den ikke virket som trøst. Årsaken var at startspørsmålet egentlig var to spørsmål i ett.
+
+- Vilkårene til Anthropic (2.10). KI rettet din tolkning av vilkårene. Du spurte om det virkelig var så tydelig, og da kom det fram at KI hadde beskrevet Commercial Terms ut fra hva et annet dokument sa om dem, uten å ha lest dem selv. Konklusjonen var sannsynligvis riktig, men grunnlaget bar den ikke. Den ble bare funnet fordi du spurte en gang til.
 
 **Avhengighet og forståelse:**
-- ✍️
+- Spørsmålet "om vi ble for avhengige av KI" er jo interessant og litt intetsigende. Hva betyr det å være for avhengig i en kontekst som dette. Jeg vil jo uten tvil si at jeg var avhengig i så stor grad at jeg ikke hadde klart å lage dette uten. Er det å være for avhengig? Når jeg selv ikke har kompetanse til å ettergå eller kontrollere det KI-en gjør (og  at når jeg gjør det, så er jeg avhengig av at KIen lager og vurderer testene), så vil jeg jo si at det er å være for avhengig. Samtidig så går jo mye av det å bygge kompetanse innenfor KI å lære seg å stole på det KI gjør, og det handler vel om å gjøre seg erfaringer med at KIen gjør det bra, og stole på det andre, mer erfarne, sier om saken. Henspiller avhengighet på den  tanken jeg var inne på tidligere, om at jeg overlater for mye av tenkningen til KI-en? I så fall vil jeg si at jeg har flørtet med en avhengighet, og prøver å holde meg unna, men potensielt er i fornektelse. 
+Det er åpenbart at KI står i veien for læring. Alt som KI-en gjør som jeg ikke gjør, det lærer jeg ikke. Så her handler det jo om å avklare hva som er ønskelig å lære. Det som merkbart var faren er at det er så lett å la være å lære noe, at det trumfer ønsket, fordi det er lettere. Et eksempel er at jeg ønsket å lære om innlogging og hvordan dette fungerte opp mot databasen, men etter et par runder med jobbing gadd jeg ikke mer, og overlot det videre til KI-en.
 
 **Kreativitet og problemløsning:**
-- ✍️
-
-> 📎 Underlag: KI-logg oppføring 12, 14, 15 (minnevers v4–v6 forkastet), 16, 17 og 23 (din vurdering endret etter KI-argument); kodefunn 27 og 28.
+- Det som var stilig var å kunne prøve å beskrive ideer, og så rakst kunne få et resultat som man kan vurdere og videreutvikle ideer, og sånn sett så styrket det kreativiteten. KIen lagde som regel flere varianter og tolkninger av mine forslag, og det gjorde det også lettere å forkaste ideer uten å måtte bruke lang tid på dem. Det i seg selv er jo litt tveegget: noe kreativitet springer ut fra at man bruker mye tid på dvele i ideer og bearbeide dem, mens noe kommer fra utvikling og å kunne følge ideene kjapt etter hver som de kommer. Så i noen tilfeller så vil jeg si at KI-bruken begrenset den kreative tenkningen, mens andre ganger vil jeg tro at det fremmet den. Og i noen tilfeller så ble jeg frarådet å følge opp kreative ideer, som det å koble på Suno for å lage sanger, eller ha fagsamtale på tvers av tekster innad i en mappe. I tillegg var det også slik, spesielt med disse "minneversene" at KI-en ikke klarte å herme etter menneskelig kreativitet, eller rettere sagt definere den til et regelsett, og da ble det til hinder for det kreativet uttrykket i applikasjonen (KI-logg oppføring 12, 14, 15 (minnevers v4–v6 forkastet)).
 
 ### 4.3 Sammenligning: Med og uten KI
 ✍️
