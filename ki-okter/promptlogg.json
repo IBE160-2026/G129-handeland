@@ -4653,9 +4653,25 @@
       "uuid": "570f6822-50df-4cc4-850e-da157150b16e",
       "okt": "cedf4615-d757-49c7-8299-d6c034e24b95",
       "tid": "2026-12-01T20:51:28.851Z",
-      "slutt": "2026-12-01T20:51:53.528Z",
+      "slutt": "2026-12-05T10:27:28.927Z",
       "modell": "claude-opus-5-5",
       "tekst": "Jeg begynner med å tette hullene. Led meg gjennom det"
+    },
+    {
+      "uuid": "c8ff23b7-679e-405f-b6b4-b72733290b12",
+      "okt": "cedf4615-d757-49c7-8299-d6c034e24b95",
+      "tid": "2026-12-05T10:27:29.141Z",
+      "slutt": "2026-12-05T10:27:29.591Z",
+      "modell": "claude-opus-5-5",
+      "tekst": "1: Jeg leste bare oppsummering, og godkjente dem. Deretter testet jeg endringene på telefonen.\n2: Nei, det var nok en blanding av manglende forståelse og irrasjonalitet, men jeg tenkte at siden vi bygger hele appen med bmad, så ville det være lurest å også installere det i repoet, men det kan godt være at det var overflødig. \n3: Dette var noe som foreleser og KI selv anbefalte, og det holder for meg, og det gir meg egentlig mer tillit, da de kan vurdere ting uten tilkludret kontekstvindu. Dette vises jo også i at det var en av dem som dem som fant feilen med sjekkskriptene, som styrker tilliten."
+    },
+    {
+      "uuid": "4b59feb0-5faf-4f11-9806-0f206c9e59cf",
+      "okt": "cedf4615-d757-49c7-8299-d6c034e24b95",
+      "tid": "2026-12-05T10:36:21.645Z",
+      "slutt": "2026-12-05T10:36:35.609Z",
+      "modell": "claude-opus-5-5",
+      "tekst": "Skrev rett inn. Ser det greit ud?"
     }
   ]
 }
