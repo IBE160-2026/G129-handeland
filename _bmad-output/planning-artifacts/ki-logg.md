@@ -533,9 +533,9 @@ Under arbeidet kom det fram at telleren for innloggingsforsøk lagret IP-adresse
 
 **Hva som kom tilbake:** Agenten anslo at teksten var for smal, om lag 60 tegn per linje mot kravet på om lag 70 (PRD §5, FR-12), og foreslo å rette linjelengden. Før endringen ble bredden målt i nettleseren: teksten var alltid 664 px, og Normal ga om lag **77** tegn, ikke 60. Stor ga 66 og Ekstra stor 42. Anslaget bygget på at `70ch` betyr 70 tegn, men `ch` er bredden av «0», og et vanlig tegn i brødteksten er smalere, så 70ch ga om lag 95 tegn. Agenten sa fra om feilen og spurte på nytt før noe ble endret. Løsningen ble en linjelengde i em (37 em, om lag 77 tegn på alle størrelser), fagordene mot høyre kant, og fagordlisten under teksten på Ekstra stor.
 
-**Hva jeg gjorde:** 
+**Hva jeg gjorde:** Jeg prøvde alle tre tekststørrelsene og godkjente utrullingen. Det var egentlig ikke mer jeg gjorde.
 
-**Begrunnelse:** 
+**Begrunnelse:** Jeg reflekterte over tilgjengelig plass når jeg brukte appen på PC: da opplevde jeg at det var mye «død plass», og litt trangt der hvor det var elementer, så jeg ville bare sjekke om bredden kunne utnyttes mer.
 
 **Spor:** promptlogg 2026-11-28 · sesjonslogg 990 · `tekst/leseinnstillinger.ts`, `app/tekst/[id]/lesing/page.tsx` · commit `3fd539e`, main `611675d`
 

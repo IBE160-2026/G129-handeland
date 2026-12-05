@@ -12,7 +12,7 @@ Hver prompt jeg har skrevet til Claude Code i IBE160-prosjektet, **ordrett**, me
 
 Systemmeldinger fra verktøyet og innholdet i vedlegg er utelatt; lange innlimte tekster er kortet ned. Nøkler og passord fjernes automatisk.
 
-**589 prompter i 58 økter**, 2026-09-17 til 2026-12-05.
+**590 prompter i 58 økter**, 2026-09-17 til 2026-12-05.
 
 ---
 
@@ -3787,7 +3787,14 @@ Systemmeldinger fra verktøyet og innholdet i vedlegg er utelatt; lange innlimte
 
 > Fint, kjør A og C
 
-<details><summary>Commits i økta (7)</summary>
+**12:11**
+
+> 27:
+> -1: Jeg gjorde bare testene som ble satt opp, og godkjente dem i etterkant. Selve testene lagde jeg ikke
+> - 2: Mine erfaringer til nå har tilsagt at det er mest bruk for meg i etterkant, og at vi da kan gjøre tester for å evaluere endringene, og da opplevdes det som effektiv tidsbruk inn mot kodefrys å overlate tømmene i større grad til KI-en
+> - 3: Det var ikke jeg som fant dem, men det var en del av metodikken å lete etter dem, og det gjør at jeg fremdeles har tillit, og ville gitt fullmakt igjen.
+
+<details><summary>Commits i økta (8)</summary>
 
 - `86f900a` KI-logg 12.11: Arves vurdering av bmad-build
 - `4822363` KI-logg 12.11: Arves vurdering av bmad-build; refleksjonsrapport: Arves tekst til 2.4
@@ -3796,5 +3803,6 @@ Systemmeldinger fra verktøyet og innholdet i vedlegg er utelatt; lange innlimte
 - `5114fa7` KI-logg vilkår: Arves forståelse av avtale/samtykke; gjennomgang-innlogging: Arves vurdering av sperren 23.11
 - `8097623` gjennomgang-innlogging: Arves vurdering av utvidelsen 19.11
 - `cfcab2d` KI-logg: skjelett for oppføring 27 (nattbolk) og 28 (lesebredde), status per 28.11
+- `6c3ae16` KI-logg 27: Arves vurdering av nattfullmakten
 
 </details>

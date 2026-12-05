@@ -4709,9 +4709,17 @@
       "uuid": "893d23df-737c-41bb-b5a5-f1e824d78bbf",
       "okt": "cedf4615-d757-49c7-8299-d6c034e24b95",
       "tid": "2026-12-05T11:07:47.071Z",
-      "slutt": "2026-12-05T11:08:41.940Z",
+      "slutt": "2026-12-05T11:11:27.632Z",
       "modell": "claude-opus-5-5",
       "tekst": "Fint, kjør A og C"
+    },
+    {
+      "uuid": "abad9274-17cd-4f8c-a7ca-1349c0b0e868",
+      "okt": "cedf4615-d757-49c7-8299-d6c034e24b95",
+      "tid": "2026-12-05T11:11:27.650Z",
+      "slutt": "2026-12-05T11:11:58.350Z",
+      "modell": "claude-opus-5-5",
+      "tekst": "27: \n-1: Jeg gjorde bare testene som ble satt opp, og godkjente dem i etterkant. Selve testene lagde jeg ikke\n- 2: Mine erfaringer til nå har tilsagt at det er mest bruk for meg i etterkant, og at vi da kan gjøre tester for å evaluere endringene, og da opplevdes det som effektiv tidsbruk inn mot kodefrys å overlate tømmene i større grad til KI-en\n- 3: Det var ikke jeg som fant dem, men det var en del av metodikken å lete etter dem, og det gjør at jeg fremdeles har tillit, og ville gitt fullmakt igjen."
     }
   ]
 }
