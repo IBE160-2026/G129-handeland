@@ -103,21 +103,21 @@ Appen er i drift på Vercel. Koden ble frosset med git-taggen `kodefrys`.
 **Utfordring 1: Målingene overskrev mine utfylte vurderingsark**
 - Problem: 9. november kjørte agenten hele testpakken (`npx vitest run`) i stedet for `npm test`. Da ble også måleskriptene kjørt, og de skrev nye, tomme versjoner av vurderingsarkene for quiz, minnevers og forklaringer over arkene jeg allerede hadde fylt ut.
 - Løsning: arkene var committet og ble hentet tilbake fra git. To dager etter ble målingene endret, så de aldri skriver over et ark som finnes (`maaling/skriv-ark.ts`), og `npm test` holder målingene utenfor.
-- KI sin rolle: agenten gjorde feilen, oppdaget den selv i `git status`, sa fra og rettet den. ✍️ [Hjalp eller hindret det deg?]
+- KI sin rolle: agenten gjorde feilen, oppdaget den selv i `git status`, sa fra og rettet den. Dette var jo litt skummelt, da det kunne ført til en del merarbeid, men jeg opplevde det egentlig som tillitsbyggende at det var KI-en som fant det selv. Jeg hadde nok ikke klart å finne feilen, og måtte kanskje bare lett i git etter versjoner hvor arkene ikke var overskrevet, gitt at jeg hadde klart å konkludere med at det var det som var feilen. Siden vi jevnlig har commitet endringer til git, så var det heldigvis ikke så mye konsekvenser, men det ble en liten oppvekker til meg om viktigheten ved å bruke git, selv med KI-agenter. 
 
 > 📎 Underlag: [ki-logg.md](ki-logg.md) 2026-11-09, kodefunn 25.
 
 **Utfordring 2: Koden lovet at IP-adressen ikke ble lagret, men den ble lagret**
 - Problem: en kommentar i koden og en grønn test sa at IP-adressen ikke ble lagret. Innloggingsbiblioteket (Better Auth) lagret likevel adressen i klartekst i tabellen `rate_limit`, fordi telleren for innloggingsforsøk bruker IP-adressen som nøkkel. Testen sjekket bare øktene.
 - Løsning: funnet 19. november da vilkårsteksten skulle si nøyaktig hva som lagres. Telleren lagrer nå en HMAC-SHA256-hash av nøkkelen, og de gamle radene ble slettet i migrasjon 0010. Nye tester sjekker at nøkkelen ikke inneholder adressen.
-- KI sin rolle: den KI-skrevne koden og testen inneholdt feilen. Funnet kom av at et personvernkrav måtte sjekkes mot hele databasen, ikke bare mot det kommentaren pekte på. ✍️ [Din vurdering]
+- KI sin rolle: den KI-skrevne koden og testen inneholdt feilen. Funnet kom av at et personvernkrav måtte sjekkes mot hele databasen, ikke bare mot det kommentaren pekte på. Dette opplevdes litt mer som en tilfeldighet at det ble nøstet opp i. Hadde vi ikke gått i gang med vilkårsutviklingen, så hadde det nok ikke blitt funnet, og det overrasker meg litt, når det stod så eksplisitt i forkant at det ikke skulle lagres, og jeg er glad at det ble funnet. 
 
 > 📎 Underlag: [kodefunn.md](kodefunn.md) funn 28 (samme mønster som funn 3 og 4).
 
 **Utfordring 3: Måling av en ikke-deterministisk modell**
 - Problem: et modellkall gir ikke samme svar to ganger. En test som krever et bestemt svar, feiler tilfeldig, og fagorduttrekket varierte fra kjøring til kjøring (Jaccard 0,734 med ett kall).
 - Løsning: testene som sjekker flyten (demotesten), ble skilt fra målingene av kvalitet (gullsettene). Lagrede modellsvar i `testdata/modellsvar/` gjør at appen og testene kan kjøres uten API-nøkkel. Fagorduttrekket kjøres fem ganger, og et uttrykk beholdes når minst tre av kjøringene fant det (Jaccard 0,865).
-- KI sin rolle: ✍️ [Din vurdering]
+- KI sin rolle: Her var det i stor grad KI som oppdaget utfordringen, og det ligger jo tett opp mot måten KI er bygget på, som probabilistisk, så jeg syns det var en fin løsning. Så kunne man sikkert kjørt uttrekket enda flere ganger, og stilt høyere krav, men her stolte jeg på KIens vurdering om at dette var et bra kryssningspunkt mellom reliabilitet og kost. 
 
 > 📎 Underlag: [prd-lesevenn.md](prd-lesevenn.md) §9.5 («Hva demoløypen ikke tester»), `prompts/gjeldende.json` (`_om_konsistens`), [generatorer/lagretsvar.ts](../../generatorer/lagretsvar.ts).
 
@@ -129,35 +129,36 @@ Prosjektet er gjennomført av én person. De som har bidratt utenfra:
 - en utenforstående leser som vurderte tonen i fagsamtalen;
 - en testbruker (SM-10).
 
-✍️ [Utfordringer med å jobbe alene, og med å koordinere de utenforstående]
+Jeg vil ikke si at det har vært noen særlige utfordringer med noen av disse partene egentlig. De utenforstående har vært veldig behjelpelige og effektive, uten at jeg har måttet mase, så det har gått veldig fint. 
 
 ### 3.3 KI-spesifikke utfordringer
+Jeg har for det meste brukt Claude Opus 5.5 på medium, og den syns jeg har vært god til å forstå hva jeg mener, og stoppe opp og stille spørsmål hvis jeg har vært inkonsis eller tvetydig. Likevel er det noen erfaringer med at jeg ikke har vært god nok til å være presis, eller hvor KI-en ikke har klart å forholde seg til all informasjon god nok (kanskje litt for fullt kontektsvindu), eller at jeg forventer at den skal oppføre seg mer menneskelig enn den klarer. 
+**Eksempler på brukerfeil:**
+- Den antok at appen var laget for ungdomsskoleelever, mens jeg hadde tenkt at den skulle være for videregående elever, men det hadde jeg ikke sagt. 
+- KI-en foreslo å droppe billedinnlesning, fordi jeg ikke hadde gitt i kontekst at de fleste elever har papirbøker, og ikke pdf-er. 
 
-Dokumenterte eksempler (se [ki-logg.md](ki-logg.md) og [kodefunn.md](kodefunn.md)):
+
+**Dokumenterte eksempler på KI-feil:** (se [ki-logg.md](ki-logg.md) og [kodefunn.md](kodefunn.md)):
 - **Feil i utdata som besto alle kontroller:** quizen hadde en gal fasit (renter som terminbeløp, oppføring 12), og minnevers som rimet og var faktariktige, løste likevel ikke oppgaven (oppføring 14).
 - **Svakt kildegrunnlag:** agenten konkluderte riktig om Anthropics vilkår og om forskning.no, men på for tynt grunnlag. Det kom fram fordi jeg spurte etter kilden (oppføring 7 og underlaget 8.10).
 - **Feil i prosessen:** vurderingsark overskrevet (oppføring 21) og utrulling uten å si hva som fulgte med (oppføring 22).
 - **Feil i KI-skrevet kode:** 28 kodefunn, blant annet en endring i flyten som brøt to sjekkskript ingen kjørte (funn 27) og IP-adressen over (funn 28).
-- **Det modellen ikke vet:** bildeinnlesing manglet fordi ingen hadde nevnt at mange elever har papirbok (oppføring 5).
+
+**Eksempler på forventningsprblemer:**
+- Jeg forventet at den skulle klare å være mer kreativ med minneversene, men den forholdt seg veldig rigid til reglene vi hadde satt (egentlig åpenbart), noe som gjorde at vi måtte kjøre mange iterasjoner for å spisse reglene, men da ble det etter hvert for mange til at den klarte å følge alle samtidig. Dette tydeliggjorde det for meg a) hvor lite konsekvent jeg er, b) hvor vanskelig det er å formulere regelsett, c) at nettopp dette kanskje er noe av det menneskelige touchet som er vanskelig å replisere.
 
 Slik ble det håndtert: gullsett med fasit som jeg skrev selv, uavhengige gjennomganger av koden, testing i prod på telefon, og faste rutiner etter feilene (`npm test` i stedet for full vitest, liste over endringer før hver utrulling).
-
-✍️ [Din vurdering av disse]
-
 ---
 
 ## 4. Kritisk vurdering av KI sin påvirkning
 
 ### 4.1 Fordeler med KI-assistanse
 
-**Effektivitet og produktivitet:**
-- ✍️
+- Jeg har virkelig fått øynene opp for hvor stor gevinsten er ved å bruke KI til slike prosjekter. Det er jo ingen tvil om at KI-en er uerstattelig når det kommer til alt av koding, implementering og teknologisk forståesle, og hvor raskt den jobber med skape og evaluere disse tingene. Dette gjelder alt av koding, å skape en grafisk profil på slutten, men også å skape tester og mål som brukes for å evaluere det som er laget. Når jeg har jobbet med webutvikling før har jeg prøvd å skape ting som jeg ser for meg, og det er bemerkelsesverdig hvor mye bedre KI-en er på det enn jeg er til å gjøre det selv: den gjør tekniske ting som jeg ikke forstår, og den gjør det så utrolig raskt. 
+Jeg har også blitt veldig overrasket over hvor behagelig det har vært å jobbe innenfor et satt rammeverk (BMAD), hvor min rolle som skal overvære og gjøre beslutninger, mens det meste av arbeidet blir delegert til agenter, og hvor de hele tiden forholder seg til  dokumenetene med regler og mål. Dette har mye å si for fremdriften, og ikke minst for hvor målrettet vi klarte å jobbe. 
+En ting som jeg har lært en del av er å se hvordan KI stadig må formulere tester og mål for å se om noe er godt nok. Dette har både gått på ting som reliabilitet og validitet, men også brukergrensesnittet. Til dette hører det også at KI-en lager tester som jeg har måttet utføre, som den selv ikke kan vurdere. Det at den har en så klar tanke om hvilke svakheter den har, og at den da legger opp til delegere oppgaver til meg for å løse dette, syns jeg er interessant. Generelt det å vurdere seg selv, og komme med innspill til når den skal bruke sub-agenter eller at jeg bør sette opp innsatsen, det syns jeg har vært spennende. Samlet sett vekker dette tillit til at den fungerer bra, siden den sier ifra når den "trenger støtte". 
 
-**Læring og forståelse:**
-- ✍️
-
-**Kvalitet på koden:**
-- ✍️
+JEG KOMMER IKKE PÅ NOEN STEDER DER DU HAR KOMMET MED FORSLAG TIL FORBEDRINGER. KAN DU HJELPE, GJERNE REFERER TIL underlaget.
 
 > 📎 Underlag: fremdriftsplanen (timeanslag og delingen mellom hva som kan delegeres og ikke), testtallene ved kodefrysen, gjennomgangene i bmad-build (KI-logg 2026-11-12).
 
