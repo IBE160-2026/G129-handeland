@@ -499,7 +499,7 @@ I gjennomgangen oppdaget jeg noe som ikke stemte helt overens, og ønsket å dr�
 
 Under arbeidet kom det fram at telleren for innloggingsforsøk lagret IP-adressen i klartekst, selv om kommentaren i koden sa det motsatte (kodefunn 28).
 
-**Hva jeg gjorde:** omskrev og rettet utkastet og godkjente det 19.11. Avgjorde at det gjelder bare nye kontoer, at kontaktadressen er min egen (arvehand@gmail.com) og står offentlig, at IP-adressen i telleren skal hashes, at det skal finnes et innsynsskript, og at sletting etter ett skoleår bare står som plan.
+**Hva jeg gjorde:** gjorde noen rettinger i utkastet, bare småting og ingen store endringer, og godkjente det 19.11. Agenten foreslo 15 år; jeg sjekket Datatilsynets side selv. Avgjorde at det gjelder bare nye kontoer, at kontaktadressen er min egen (arvehand@gmail.com) og står offentlig, at IP-adressen i telleren skal hashes, at det skal finnes et innsynsskript, og at sletting etter ett skoleår bare står som plan.
 
 **Begrunnelse — utviklerens vurdering (Arve, med hans ord fra den godkjente teksten):** «Tekstene dine sendes til et selskap utenfor Norge, og da mener vi at det er riktig med en høyere grense enn det loven krever for nettjenester (13 år).»
 
