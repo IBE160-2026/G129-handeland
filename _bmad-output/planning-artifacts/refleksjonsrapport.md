@@ -1,13 +1,5 @@
 # Refleksjonsrapport - Programmering med KI
 
-<!--
-ARBEIDSUTKAST 28.11.2026.
-Fakta og beskrivelser er fylt ut av Claude Code ut fra repoet. Alt merket ✍️ er din egen refleksjon og står tomt med vilje.
-Linjene som starter med «> 📎 Underlag:» peker på råstoff i repoet. Slett dem før levering.
-Samlet oversikt over kildene per del: kildekart-refleksjonsrapport.md.
-Les gjennom faktadelene også: de er skrevet i din stemme, men det er du som står for dem.
--->
-
 ## 1. Gruppeinformasjon
 
 **Gruppenavn:** G129
@@ -105,21 +97,17 @@ Appen er i drift på Vercel. Koden ble frosset med git-taggen `kodefrys`.
 - Løsning: arkene var committet og ble hentet tilbake fra git. To dager etter ble målingene endret, så de aldri skriver over et ark som finnes (`maaling/skriv-ark.ts`), og `npm test` holder målingene utenfor.
 - KI sin rolle: agenten gjorde feilen, oppdaget den selv i `git status`, sa fra og rettet den. Dette var jo litt skummelt, da det kunne ført til en del merarbeid, men jeg opplevde det egentlig som tillitsbyggende at det var KI-en som fant det selv. Jeg hadde nok ikke klart å finne feilen, og måtte kanskje bare lete i git etter versjoner hvor arkene ikke var overskrevet, gitt at jeg hadde klart å konkludere med at det var det som var feilen. Siden vi jevnlig har commitet endringer til git, så var det heldigvis ikke så mye konsekvenser, men det ble en liten oppvekker til meg om viktigheten ved å bruke git, selv med KI-agenter. 
 
-> 📎 Underlag: [ki-logg.md](ki-logg.md) 2026-11-09, kodefunn 25.
-
 **Utfordring 2: Koden lovet at IP-adressen ikke ble lagret, men den ble lagret**
 - Problem: en kommentar i koden og en grønn test sa at IP-adressen ikke ble lagret. Innloggingsbiblioteket (Better Auth) lagret likevel adressen i klartekst i tabellen `rate_limit`, fordi telleren for innloggingsforsøk bruker IP-adressen som nøkkel. Testen sjekket bare øktene.
 - Løsning: funnet 19. november da vilkårsteksten skulle si nøyaktig hva som lagres. Telleren lagrer nå en HMAC-SHA256-hash av nøkkelen, og de gamle radene ble slettet i migrasjon 0010. Nye tester sjekker at nøkkelen ikke inneholder adressen.
 - KI sin rolle: den KI-skrevne koden og testen inneholdt feilen. Funnet kom av at et personvernkrav måtte sjekkes mot hele databasen, ikke bare mot det kommentaren pekte på. Dette opplevdes litt mer som en tilfeldighet at det ble nøstet opp i. Hadde vi ikke gått i gang med vilkårsutviklingen, så hadde det nok ikke blitt funnet, og det overrasker meg litt, når det stod så eksplisitt i forkant at det ikke skulle lagres, og jeg er glad at det ble funnet. 
 
-> 📎 Underlag: [kodefunn.md](kodefunn.md) funn 28 (samme mønster som funn 3 og 4).
 
 **Utfordring 3: Måling av en ikke-deterministisk modell**
 - Problem: et modellkall gir ikke samme svar to ganger. En test som krever et bestemt svar, feiler tilfeldig, og fagorduttrekket varierte fra kjøring til kjøring (Jaccard 0,734 med ett kall).
 - Løsning: testene som sjekker flyten (demotesten), ble skilt fra målingene av kvalitet (gullsettene). Lagrede modellsvar i `testdata/modellsvar/` gjør at appen og testene kan kjøres uten API-nøkkel. Fagorduttrekket kjøres fem ganger, og et uttrykk beholdes når minst tre av kjøringene fant det (Jaccard 0,865).
 - KI sin rolle: Her var det i stor grad KI som oppdaget utfordringen, og det ligger jo tett opp mot måten KI er bygget på, som probabilistisk, så jeg syns det var en fin løsning. Så kunne man sikkert kjørt uttrekket enda flere ganger, og stilt høyere krav, men her stolte jeg på KIens vurdering om at dette var et bra krysningspunkt mellom reliabilitet og kost. 
 
-> 📎 Underlag: [prd-lesevenn.md](prd-lesevenn.md) §9.5 («Hva demoløypen ikke tester»), `prompts/gjeldende.json` (`_om_konsistens`), [generatorer/lagretsvar.ts](../../generatorer/lagretsvar.ts).
 
 ### 3.2 Samarbeidsutfordringer
 
@@ -184,7 +172,7 @@ Det som jeg syns stikker seg aller mest frem som negativt er at det er lett å m
 
 - Fagsamtalen v1 (16.10). Jeg testet seks tilfeller og fant at et riktig svar ble vurdert som «delvis». Jeg fant også at trøsten «Det går fint å ikke vite, for avsnitt 7 beskriver …» knyttet trøsten til teksten, så den ikke virket som trøst. Årsaken var at startspørsmålet egentlig var to spørsmål i ett.
 
-- Vilkårene til Anthropic (2.10). KI rettet din tolkning av vilkårene. Du spurte om det virkelig var så tydelig, og da kom det fram at KI hadde beskrevet Commercial Terms ut fra hva et annet dokument sa om dem, uten å ha lest dem selv. Konklusjonen var sannsynligvis riktig, men grunnlaget bar den ikke. Den ble bare funnet fordi du spurte en gang til.
+- Vilkårene til Anthropic (2.10). KI rettet tolkningen min av vilkårene, hvorpå jeg spurte om det virkelig var så tydelig, og da kom det fram at KI hadde beskrevet Commercial Terms ut fra hva et annet dokument sa om dem, uten å ha lest dem selv. Konklusjonen var sannsynligvis riktig, men grunnlaget bar den ikke. Den ble bare funnet fordi jeg spurte en gang til.
 
 **Avhengighet og forståelse:**
 - Spørsmålet "om vi ble for avhengige av KI" er jo interessant og litt intetsigende. Hva betyr det å være for avhengig i en kontekst som dette. Jeg vil jo uten tvil si at jeg var avhengig i så stor grad at jeg ikke hadde klart å lage dette uten. Er det å være for avhengig? Når jeg selv ikke har kompetanse til å ettergå eller kontrollere det KI-en gjør (og  at når jeg gjør det, så er jeg avhengig av at KIen lager og vurderer testene), så vil jeg jo si at det er å være for avhengig. Samtidig så går jo mye av det å bygge kompetanse innenfor KI å lære seg å stole på det KI gjør, og det handler vel om å gjøre seg erfaringer med at KIen gjør det bra, og stole på det andre, mer erfarne, sier om saken. Henspiller avhengighet på den  tanken jeg var inne på tidligere, om at jeg overlater for mye av tenkningen til KI-en? I så fall vil jeg si at jeg har flørtet med en avhengighet, og prøver å holde meg unna, men potensielt er i fornektelse. 
@@ -194,29 +182,45 @@ Det er åpenbart at KI står i veien for læring. Alt som KI-en gjør som jeg ik
 - Det som var stilig var å kunne prøve å beskrive ideer, og så rakst kunne få et resultat som man kan vurdere og videreutvikle ideer, og sånn sett så styrket det kreativiteten. KIen lagde som regel flere varianter og tolkninger av mine forslag, og det gjorde det også lettere å forkaste ideer uten å måtte bruke lang tid på dem. Det i seg selv er jo litt tveegget: noe kreativitet springer ut fra at man bruker mye tid på dvele i ideer og bearbeide dem, mens noe kommer fra utvikling og å kunne følge ideene kjapt etter hver som de kommer. Så i noen tilfeller så vil jeg si at KI-bruken begrenset den kreative tenkningen, mens andre ganger vil jeg tro at det fremmet den. Og i noen tilfeller så ble jeg frarådet å følge opp kreative ideer, som det å koble på Suno for å lage sanger, eller ha fagsamtale på tvers av tekster innad i en mappe. I tillegg var det også slik, spesielt med disse "minneversene" at KI-en ikke klarte å herme etter menneskelig kreativitet, eller rettere sagt definere den til et regelsett, og da ble det til hinder for det kreativet uttrykket i applikasjonen (KI-logg oppføring 12, 14, 15 (minnevers v4–v6 forkastet)).
 
 ### 4.3 Sammenligning: Med og uten KI
-✍️
+Hvis jeg skulle gjort det samme arbeidet uten KI så er jeg helt sikker på at resultatet hadde blitt mye dårligere, primært tenker jeg på fire ting:
+  - jeg hadde slitt med å legge en plan, og vite hva som var neste steg i prosessen. 
+  - jeg hadde trengt mye mer tid for å løse de tekniske tingene, som å koble til vercel og noen, kode innhold og stil.
+  - kvaliteten hadde vært mye dårligere, fordi jeg ikke hadde kommet på like mange mål som skal testes (ved f.eks. språktest, innlogging, reliabilitetsmål på utvelgelse av fagord og andre funksjoner, etc.)
+  - være konsekvent og huske på regler, mål og rettningslinjer som ble definert i ulike dokument på ulike tidspunkt. 
+
+Når jeg nå jobbet alene tror jeg ikke noen deler ville vært letter å gjøre uten KI. 
+
 
 ### 4.4 Samlet vurdering
-✍️
+Det er ingen tvil om at KI av netto positivt faktor for sluttresultatet. 
 
-> 📎 Underlag: avsnittet «Et mønster verdt å skrive om» under «Status mot FR-38» i [ki-logg.md](ki-logg.md).
+Den viktigste lærdommen min fra denne prosessen er nok hvor vanskelig det er å finne balansen mellom å delegere arbeidsoppgaver til KI, og å være bevisst og ivareta mitt eget ansvar i arbeidet.
 
 ---
 
 ## 5. Etiske implikasjoner
 
 ### 5.1 Ansvar og eierskap
-✍️
+
+Det er jo jeg selv som er ansvarlig for koden, selv om KI har bidratt. Som jeg skrev i 4.2, var det fort gjort å godkjenne ting blindt, og det har etiske implikasjoner når andre skal bruke det «jeg» skaper.
+
+Et konkret eksempel er vilkårene. Valget av avtale framfor samtykke som behandlingsgrunnlag kom fra agenten. Jeg forsto ikke helt forskjellen, men nok til å stole på at det var hensiktsmessig. Aldersgrensen på 15 år ble også foreslått av agenten, men den sjekket jeg selv mot Datatilsynet. Om resultatet skrev jeg: «Det føles ut som en sikkerhet for meg, at brukeren også forplikter seg til noe.» Samtidig kontrolleres ikke avkrysningen, så den er mer en ansvarsfordeling enn en garanti for at eleven har lest.
+
+> 📎 Gjenbrukt fra: 4.2, KI-logg 2026-11-19 (vilkår), gjennomgang-innlogging.md (19.11). Siste setning er agentens observasjon; stryk eller skriv om hvis du er uenig.
 
 > 📎 Underlag: [underlag-refleksjonsrapport.md](underlag-refleksjonsrapport.md) («Eierskap og opphavsrett», forskning.no forkastet på vilkårene), [addendum-lesevenn.md](addendum-lesevenn.md) §6.
 
 ### 5.2 Transparens
 ✍️
 
-> 📎 Underlag: promptlogg, KI-logg, kodefunn og at appen sier at vurderingen kan være gal (FR-23, svarvurderingen er aldri en karakter).
+> 📎 Underlag: promptlogg, KI-logg, kodefunn og at appen sier at vurderingen kan være gal (FR-23, svarvurderingen er aldri en karakter). Fra din egen tekst i 4.1: KI «sier ifra når den trenger støtte», og fra KI-logg 2026-11-09: utrullingen der agenten ikke sa hva som fulgte med.
 
 ### 5.3 Påvirkning på læring og kompetanse
-✍️
+Dette har jeg drøftet i 4.1 og 4.2. Kort fortalt: Alt som KI-en gjør som jeg ikke gjør, det lærer jeg ikke, og faren er at det er så lett å la være å lære noe at det trumfer ønsket. Innloggingen er eksempelet mitt: jeg ønsket å lære hvordan den fungerte opp mot databasen, men etter et par runder overlot jeg det til KI-en. Samtidig har jeg lært mye om hvordan KI formulerer tester og mål for å se om noe er godt nok, og om å bruke git aktivt, også med KI-agenter.
+
+✍️ [Hva betyr dette for kompetansen din videre?]
+
+> 📎 Gjenbrukt fra: 4.1 (Læring og forståelse), 4.2 (Avhengighet og forståelse), 3.1 utfordring 1.
 
 ### 5.4 Arbeidsmarkedet
 ✍️
@@ -229,43 +233,63 @@ Det er åpenbart at KI står i veien for læring. Alt som KI-en gjør som jeg ik
 - **I appens egen database (Neon, Frankfurt):** konto, tekster og svar. Bilder lagres ikke, og IP-adressen lagres bare som hash.
 - **Tiltak i appen:** invitasjonskode, aldersgrense 15 år, avtale som behandlingsgrunnlag (ikke samtykke), sletting av konto, innsyn med `data/innsyn.mjs`, tegngrense på 8 000 og inntil fire bilder.
 
-✍️ [Risikoer, og hvordan man bør tenke om sikkerhet]
+**Refleksjon:** Det som er et lite tankekors, er i hvor stor grad mine data blir lagret og brukt. Det er to sett med regelverk jeg må forholde meg til: det kommersielle, som gjelder appen, og det for forbrukere, altså meg som privatperson. Det later til at jeg er mye mer blottstilt enn det mine brukere vil være.
 
-> 📎 Underlag: [underlag-refleksjonsrapport.md](underlag-refleksjonsrapport.md), «Etisk refleksjon: datadeling». Den er allerede skrevet av deg 2. oktober («jeg er mye mer blottstilt enn mine brukere»). [gjennomgang-innlogging.md](gjennomgang-innlogging.md).
+Etter vilkårene for forbrukere er hele utviklingen av dette prosjektet data som Anthropic får lov til å trene modellene sine på, fram til jeg endrer innstillingene. Jeg har ikke klart å endre disse innstillingene, til tross for iherdig leting, og det er i seg selv et poeng: er det ikke litt uetisk å fremme det som et valg, men gjøre det lite tilgjengelig? Data fra Claude Code-øktene mine lagres i seks år som utgangspunkt. Det er en tanke som lurer på hvordan språkmodeller og verden ser ut om seks år, og uforutsigbarheten i at mine data kan brukes i en slik kontekst, er litt guffen.
+
+Anthropic sier selv at de ikke selger data til tredjeparter, og at man kan be om å få slettet data. På en måte er det betryggende, siden det gir innsikt og kontroll. Samtidig er det en bismak av: «hva om jeg ikke har kontroll, men likevel har ansvaret for å følge med». Premisset for dette emnet er at man skal lære å bruke agenter slik at de blir et nyttig verktøy, og da er dette kanskje noen kameler man bare må svelge.
+
+For brukerne var den største risikoen i appen selv: IP-adressen ble lagret i klartekst selv om koden lovet det motsatte (se 3.1, utfordring 2).
+
+> 📎 Gjenbrukt fra: din tekst 2. oktober i [underlag-refleksjonsrapport.md](underlag-refleksjonsrapport.md) («Etisk refleksjon: datadeling»), litt forkortet. Sjekk at innstillingene fortsatt ikke finnes før du leverer.
 
 ---
 
 ## 6. Teknologiske implikasjoner
 
 ### 6.1 Kodekvalitet og vedlikehold
-✍️
+Kvaliteten har jeg vurdert i 4.1 (Kvalitet på koden). Som novise kan jeg ikke selv vurdere koden, men jeg ser ingen grunn til at den skal være av lav kvalitet, og KI-en fant og rettet flere hull underveis.
+
+✍️ [Vedlikehold: kunne du eller andre videreutviklet appen uten KI?]
+
+> 📎 Gjenbrukt fra: 4.1. Underlag til vedlikehold: README-testen (`npm run sjekk:readme`) viser at andre kan kjøre appen uten dine nøkler.
 
 ### 6.2 Standarder og beste praksis
-✍️
+Den viktigste praksisen jeg tar med meg, er at koden gjennomgås av agenter som ikke har skrevet den. Det var noe som foreleser og KI selv anbefalte, og det gir meg mer tillit, fordi de kan vurdere ting uten et tilklusset kontekstvindu. Det var en av dem som fant feilen med sjekkskriptene (kodefunn 27). Samtidig kom tre feil gjennom gjennomgangene og ble først funnet i prodtesten (KI-logg 27), så gjennomgang erstatter ikke testing.
 
-> 📎 Underlag: `prompts/gjeldende.json` (`_om_tenkning`: to modeller i samme familie krevde motsatt innstilling for tenkemodus, så en regel basert på modellnavnet ville gitt feil 400), kodefunn 3, 4 og 28 (kommentar og grønn test som lovet mer enn koden holdt).
+> 📎 Gjenbrukt fra: KI-logg 2026-11-12 og 2026-11-24. Siste setning er agentens kobling; stryk hvis du er uenig. Underlag ellers: `prompts/gjeldende.json` (`_om_tenkning`), kodefunn 3, 4 og 28.
 
 ### 6.3 Fremtidig utvikling
-✍️
+Mappe-funksjonen har fortsatt potensial for videreføring. Andre ideer jeg ble frarådet å følge opp, var å koble på Suno for å lage sanger, og å ha fagsamtale på tvers av tekster i en mappe.
+
+✍️ [Hva ville du prioritert, og hvordan tror du KI-verktøyene vil endre seg?]
+
+> 📎 Gjenbrukt fra: 2.4 (mappe-muligheter) og 4.2 (Kreativitet og problemløsning).
 
 ---
 
 ## 7. Konklusjon og læring
 
 ### 7.1 Viktigste lærdommer
-1. ✍️
-2. ✍️
-3. ✍️
+1. Hvor vanskelig det er å finne balansen mellom å delegere arbeidsoppgaver til KI og å være bevisst og ivareta mitt eget ansvar i arbeidet (se 4.4).
+2. Hvordan brukeropplevelsen er, kan ikke maskinen si på mine vegne. Testingen på telefon og PC fant feil og svakheter som ingen av KI-ens tester fant.
+3. Viktigheten av å bruke git aktivt og committe endringer forløpende, også med KI-agenter.
+
+> 📎 Gjenbrukt fra: 4.4, KI-logg 2026-11-09 til 10 (telefontesten) og 2026-11-09 (overskrevne ark).
 
 ### 7.2 Hva ville dere gjort annerledes?
 - Tekniske valg: ✍️
-- Bruk av KI: ✍️
-- Samarbeid og organisering: ✍️
+- Bruk av KI: Vært mer presis fra start. KI-en antok at appen var for ungdomsskolen og foreslo å droppe bildeinnlesing, fordi jeg ikke hadde sagt at målgruppen var videregående, eller at de fleste elever har papirbøker (se 3.3). Jeg ville også vært mer proaktiv før utrulling, i stedet for bare å be om den.
+- Samarbeid og organisering: Ingen særlige utfordringer (se 3.2).
+
+> 📎 Gjenbrukt fra: 3.3, 3.2 og KI-logg 2026-11-09 (utrulling uten å si hva som fulgte med).
 
 ### 7.3 Anbefalinger
-- Råd om effektiv bruk av KI: ✍️
-- Fallgruver å unngå: ✍️
-- Beste praksis dere oppdaget: ✍️
+- Råd om effektiv bruk av KI: Gi konteksten tidlig: målgruppe, brukernes hverdag og vurderingskriteriene. Be om en oversikt over alt som rulles ut i hver runde, i stedet for å bare be om utrulling.
+- Fallgruver å unngå: Å godkjenne ting blindt og stole på KI-ens forklaringer uten å sjekke kilder og grunnlag selv. Og at det er så lett å la være å lære noe at det trumfer ønsket om å lære (se 4.2).
+- Beste praksis dere oppdaget: Spør en gang til. Både Commercial Terms og fellen i spørsmålet om toppdomener ble avslørt fordi jeg stilte et oppfølgingsspørsmål. Test selv, og la agenter som ikke har skrevet koden, gjennomgå den (se 6.2).
+
+> 📎 Gjenbrukt fra: 3.3, 4.2, 6.2 og KI-logg 2026-11-09 (utrulling) og 2026-11-06 (toppdomener). «Gi konteksten tidlig» er agentens oppsummering av 3.3; sjekk at du står inne for formuleringen.
 
 ### 7.4 Personlig refleksjon (individuelt)
 
