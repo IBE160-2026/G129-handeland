@@ -13,9 +13,9 @@ Les gjennom faktadelene også: de er skrevet i din stemme, men det er du som st�
 **Gruppenavn:** G129
 
 **Gruppemedlemmer:**
-- Arve Esteban Handeland - [Student-ID]
+- Arve Esteban Handeland - [261484]
 
-**Dato:** [DD.MM.ÅÅÅÅ]
+**Dato:** [01.12.2026]
 
 ---
 
@@ -64,6 +64,8 @@ Appen er i drift på Vercel. Koden ble frosset med git-taggen `kodefrys`.
 ### 2.4 Utviklingsfaser
 
 **Fase 1: Planlegging (september)**
+- Det hele startet med en idémyldring med Claude for å kartlegge litt mulighetsrom i forkant av product brief innlevering. Jeg hadde noen forslag, men så landet vi dette konseptet som en kombinasjon av et av prosjektforslagene og en refleksjon i etterkant av PISA-resultatene. Siden det har det egentlig vært en prosess som Claude har ledet meg gjennom. Planleggingsprosessen handlet i stor grad om å kartlegge hvor omfattende dette prosjektet skulle bli: hvilke funksjonaliteter kan implementeres, og hvilke blir for kostbare å satse på for en gruppe på én person innenfor et begrenset tidsrom; hva skal være mål for målbarhet og kvalitetssikring, og hva er en fornuftig progresjon. Denne fasen var preget av det var flere for meg ukjente verktøy, både Claude i seg selv, men også rammeverket Bmad, det å bruke KI på ulike plattformer, som VSC, terminal og som app var uvant, samt hvordan man kan være mer presis med språk for å få bedre resultat og slippe spørringer. 
+
 - Repoet ble opprettet 9. september. Product brief ble skrevet og fikk tilbakemelding fra foreleser.
 - 25. september ble briefen gjort om til en PRD (`bmad-prd`) med addendum og tre gjennomganger: kvalitetsrubrikk, avstemming mot briefen og en adversarisk gjennomgang av omfang og målbarhet. Testsettene ble halvert etter den siste, og flere terskler ble endret.
 - 27.–28. september ble bildeinnlesing tatt inn og Mapper tatt ut. Etikken rundt datakjeden ble skrevet ut (personvern, opphavsrett, hvor data behandles).
@@ -72,6 +74,19 @@ Appen er i drift på Vercel. Koden ble frosset med git-taggen `kodefrys`.
 - Promptene fra fasen står i [promptlogg.md](promptlogg.md).
 
 **Fase 2: Utvikling (oktober – november)**
+  
+  - I utviklingsfasen måtte jeg først legge grunnvollen med å koble på Vercel for hosting, Neon for database, og fikse Claude API-en. Så var det første steget for koding innloggingen, og å teste ulike, potensielle sikkerhetshull der. Deretter gikk jeg i gang med å jobbe med "kjerneløypa" altså den intenderte ruta for en bruker. Fra start handlet dette om å kunne lime inn en tekst, eller laste opp en pdf. Dette var greit, men så var det litt jobb  klare å definere overskrifter (som aktiveringen av forkunnskaper tar utgangspunkt i). Neste steg i løypa er at KI-en skal klare å plukke ut de viktigste fagbegrepene, for så å gi en god forklaring på dem. Til dette ble gullsettet utviklet og brukt. Dette var seks ulike tekster (ulike i stil og sjanger), hvor jeg skulle prøve å plukke ut det jeg mente var fagord. Dette var for å ha noe som KI-en kunne måles opp mot, mtp. reliabilitet og indrevaliditet. Neste steg i løypa er øvingen i etterkant, quiz, øvekort, fagsamtale og minnevers. I utviklingen av spesielt quiz, fagsamtale og minnevers ble gullsettet også brukt. Her var det mange iterasjoner frem-og-tilbake for å vurdere KI-ens svar og mine egne (jeg sleit med å konsekvent forholde meg til reglene vi hadde definert, og da måtte vi vurdere om reglene var hensiktsmessige eller burde endres). I denne fasen ble "minnevers" funksjonen utforsket i flere omganger, hvor vi rett-og-slett ikke klarte å lage gode nok rammer for KI-en til at den klarte å gjennomføre oppgaven på en måte som tilfredsstilte meg. Det er fristende å formulere det som: KI-en klarte ikke å balansere mellom rigide rammer og kreativ utforming. For å teste funksjoner gjorde vi stadige tester på mobil og pc-plattformer i forbindelse med uttrulling, for å sjekke at ting fungerte. 
+  
+  -Videre funksjonaliteter 
+  Vi jobbet også med å legge inn funksjoner som styrker for brukere med andre morsmål, hvor de viktigste fagbegrepene blir oversatt. For å kvalitetssikre ukrainsk fikk jeg en person med ukrainsk som morsmål til å lese gjennom språk og formuleringer og svare på noen spørsmål til det språklige i teksten. 
+  Fagsamtalen ble også testet ved at jeg skulle skrive spørsmål til ulike tekster, og potensielle elevsvar, som vi skulle teste at KI-en kategoriserte som planlagt. Dette krevde også en del iterasjoner. 
+  Bilde-funksjonalitet ble lagt inn igjen, med begrunnelse i at dette nok er den måten målgruppen trolig vil bruke appen mest på: det er ikke sikkert man har fagbøker digitalt, og da kan man hverken lime inn tekst eller laste opp pdf.
+  Når dette var gjort var fokuset å få til et design som jeg syns apperlerte, bygget opp under konseptet, og dekket ulike brukerbehov (en tanke om universell utforming). Her testet jeg ulike funksjonaliteter med skjermleser, tydelige knapper, mulighet for å endre skriftstørrelse og spacing, gode kontraster, noe venstrehendt-funksjon, og genrelt se til at ting ikke bryter åpenbart med designprinsipper som konsistens, affordance, feedback etc. Vi utviklet maskoten Buddy, som er med i både navn, konsept, og som samtalepartner. Vi jobbet med fargeprofiler for å finne noe som kunne være både appelerende og ikke distraherende, samtidig som det skiller seg litt ut. I denne subfasen ble subagenter flittig brukt for å su(b)plere hovedagenten, og det ble mange itereringer for å tweeke funksjoner. 
+
+  Gjennom hele utviklingsfasen ahr det blitt gjort vurderingen mhp. etikk og regelverk: hvem behandler data, hva bør man tenke på når det er unge involvert, og da på slutten her ble det laget vilkår for bruk, og lagt inn en aldersgrense. 
+
+  På slutten ble det også lagt til en funksjon som egentlig var tatt ut av løypa, nemlig mappe-muligheter: det å kunne samle flere tekster sammen hvis de tilhører samme tema, og kunne få litt konsolideringsaktiviteter som går på tvers av flere tekster. Her er det enda potensial for videreføring, men pga. gjenstående tid, ble det valgt å ikke gjøre så mye mer med det. 
+
 - **Kjerneløypen og M0 (oktober):** innlesing (innliming, PDF), overskriftskontroll, aktivering, lesevisning med fagord, quiz, øvekort, fagsamtale og morsmål. Parallelt annoterte jeg gullsettene og målte promptene mot dem: fagord (FR-8), quiz (FR-14), minnevers (FR-31) og oversettelse (FR-28, kontrollert av en morsmålsbruker). M0 ble ferdigstilt 29.–30. oktober.
 - **M1 (november):** et samtalegullsett med 36 elevsvar som jeg skrev selv, og som består sikkerhetsporten (0 misoppfatninger lest som dekkende). Videre bildeinnlesing, telefontest i prod og flytendringer etter den.
 - **Designfase og slakk (12.–25. november):** design og opplevelse ble spesifisert med `bmad-ux` (DESIGN.md og EXPERIENCE.md, navnet LeseBuddy) og bygget i bolker med `bmad-build`. Hver bolk fikk egen spesifikasjon, implementering og gjennomgang av en til tre agenter som ikke hadde skrevet koden. Deretter Mapper i en lett variant (FR-50–52), vilkår og aldersgrense (FR-53), bruksgrenser (FR-54) og tre runder med prodtest på telefon og PC, med rettelser.
