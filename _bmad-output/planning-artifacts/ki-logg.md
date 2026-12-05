@@ -460,9 +460,9 @@ I gjennomgangen oppdaget jeg noe som ikke stemte helt overens, og ønsket å dr�
 
 **Hva som kom tilbake:** BMAD ble installert uten spørsmål, med bare nye filer. bmad-build delte bestillingen i tre spesifikasjoner (innlimt tekst uten gjennomsyn, quiz, øvekort), som jeg godkjente. Hver ble implementert, gjennomgått av en til tre agenter som ikke hadde skrevet koden, og kjørt gjennom demotesten tre ganger. Gjennomgangene fant blant annet en blindvei ved tilbakeknappen, at to raske avkrysninger på kortsvar kunne overskrive hverandre, og at README-testen og tilgjengelighetssjekken var brutt av den første endringen (kodefunn 27). Demotesten fanget to feil til underveis: en rettelse etter gjennomgangen som stoppet morsmålsvisningen, og en testvelger som traff feil knapp.
 
-**Hva jeg gjorde:** 
+**Hva jeg gjorde:** Jeg leste bare oppsummeringen av spesifikasjonene og godkjente dem. Deretter testet jeg endringene på telefonen.
 
-**Begrunnelse:** 
+**Begrunnelse:** At BMAD ble installert i repoet, var nok en blanding av manglende forståelse og irrasjonalitet. Jeg tenkte at siden vi bygger hele appen med BMAD, ville det være lurest å også installere det i repoet, men det kan godt være at det var overflødig. At agenter gjennomgikk koden til andre agenter, var noe som foreleser og KI selv anbefalte, og det holder for meg. Det gir meg egentlig mer tillit, fordi de kan vurdere ting uten et tilklusset kontekstvindu. Dette vises også i at det var en av dem som fant feilen med sjekkskriptene, og det styrker tilliten.
 
 **Spor:** commit `2e6f1c9` (BMAD), `0176006` (FR-3), `f9b577c` (FR-13, FR-15), `85187d8` (FR-16) · `_bmad-output/implementation-artifacts/` · kodefunn 27
 
