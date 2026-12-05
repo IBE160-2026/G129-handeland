@@ -12,7 +12,7 @@ Hver prompt jeg har skrevet til Claude Code i IBE160-prosjektet, **ordrett**, me
 
 Systemmeldinger fra verktøyet og innholdet i vedlegg er utelatt; lange innlimte tekster er kortet ned. Nøkler og passord fjernes automatisk.
 
-**588 prompter i 58 økter**, 2026-09-17 til 2026-12-05.
+**589 prompter i 58 økter**, 2026-09-17 til 2026-12-05.
 
 ---
 
@@ -3783,7 +3783,11 @@ Systemmeldinger fra verktøyet og innholdet i vedlegg er utelatt; lange innlimte
 
 > 107 skrevet
 
-<details><summary>Commits i økta (6)</summary>
+**12:07**
+
+> Fint, kjør A og C
+
+<details><summary>Commits i økta (7)</summary>
 
 - `86f900a` KI-logg 12.11: Arves vurdering av bmad-build
 - `4822363` KI-logg 12.11: Arves vurdering av bmad-build; refleksjonsrapport: Arves tekst til 2.4
@@ -3791,5 +3795,6 @@ Systemmeldinger fra verktøyet og innholdet i vedlegg er utelatt; lange innlimte
 - `7e40204` KI-logg 19.11 vilkår: Arves bekreftelse av hva han gjorde
 - `5114fa7` KI-logg vilkår: Arves forståelse av avtale/samtykke; gjennomgang-innlogging: Arves vurdering av sperren 23.11
 - `8097623` gjennomgang-innlogging: Arves vurdering av utvidelsen 19.11
+- `cfcab2d` KI-logg: skjelett for oppføring 27 (nattbolk) og 28 (lesebredde), status per 28.11
 
 </details>

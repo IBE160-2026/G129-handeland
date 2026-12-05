@@ -515,11 +515,11 @@ Under arbeidet kom det fram at telleren for innloggingsforsøk lagret IP-adresse
 
 **Hva jeg ba om:** kl. 00:00: «Jeg går og legger meg nå. Kan du godkjenne alt videre som har med bolk 5 å gjøre, og deretter rulle ut både bolk 4 og 5?» Bolk 4 (Samlinger på stor skjerm, dra og slipp) var bygget mens jeg var våken. Bolk 5 (arbeidsbordet gruppert etter Mappe) var ikke startet.
 
-**Hva som kom tilbake:** Bolk 5 ble spesifisert, bygget og gjennomgått i tre lag (blind, kanttilfeller, verifiseringshull) uten at jeg så noe av det, og rullet ut sammen med bolk 4 (main = `002b6ab`). Ingen migrasjon. Om morgenen gikk jeg gjennom en sjekkliste på 25 punkter i prod med mus, skjermleser og iPhone: 20 OK, 2 ikke testet, og 3 feilet. Draget startet fra knappene på raden og flyttet raden, en tekstlenke havnet i søkefeltet, og fokusringen synes ikke etter museklikk. Alle tre hadde gått gjennom gjennomgangene og full sjekk (npm test, tilgjengelighet, demotest). De ble rettet i bolk 6 sammen med seks designønsker fra testen, og jeg godkjente dem på nytt i prod.
+**Hva som kom tilbake:** Bolk 5 ble spesifisert, bygget og gjennomgått i tre lag (blind, kanttilfeller, verifiseringshull) uten at jeg så noe av det, og rullet ut sammen med bolk 4 (main = `002b6ab`). Ingen migrasjon. Om morgenen laget agenten en sjekkliste på 25 punkter for prodtest med mus, skjermleser og iPhone: 20 OK, 2 ikke testet, og 3 feilet. Draget startet fra knappene på raden og flyttet raden, en tekstlenke havnet i søkefeltet, og fokusringen synes ikke etter museklikk. Alle tre hadde gått gjennom gjennomgangene og full sjekk (npm test, tilgjengelighet, demotest). De ble rettet i bolk 6 sammen med seks designønsker fra testen, og jeg godkjente dem på nytt i prod.
 
-**Hva jeg gjorde:** 
+**Hva jeg gjorde:** Jeg gjorde bare testene som ble satt opp, og godkjente dem i etterkant. Selve testene lagde jeg ikke.
 
-**Begrunnelse:** 
+**Begrunnelse:** Mine erfaringer til nå har tilsagt at det er mest bruk for meg i etterkant, og at vi da kan gjøre tester for å evaluere endringene. Da opplevdes det som effektiv tidsbruk inn mot kodefrys å overlate tømmene i større grad til KI-en. Det var ikke jeg som fant feilene, men det var en del av metodikken å lete etter dem, og det gjør at jeg fremdeles har tillit og ville gitt fullmakt igjen.
 
 **Spor:** promptlogg 2026-11-24 kl. 00:00 · sesjonslogg 991 · commit `0b3119f` (bolk 4), `50fd9d3` (bolk 5), `5830333` og `2fa5ff2` (bolk 6) · sjekklisten: <https://claude.ai/artifact/2nMKkqxjqbmJDr4gjZX4X9>
 
@@ -573,7 +573,7 @@ Tjueåtte oppføringer der KI-forslaget ble forkastet, vesentlig endret, ikke go
 | 24 | AD-6 som byggtest | Avvik mellom arkitektur og kode, rettet utover kravet |
 | 25 | Mapper tatt inn igjen, i en lett variant | Egen beslutning snudd for andre gang; KI-forslaget avgrenset slik at ingen ny måling trengs |
 | 26 | Vilkår og aldersgrense: avtale framfor samtykke, 15 år framfor 13 | KI-utkast omskrevet og godkjent; aldersgrensen er utviklerens eget valg, og arbeidet avdekket en lovnad koden ikke holdt (kodefunn 28) |
-| 27 | Bolk 5 og utrullingen overlatt til KI over natten | Metode: fullmakt uten innsyn; tre feil som gjennomgangene ikke fant, fanget ved egen prodtest |
+| 27 | Bolk 5 og utrullingen overlatt til KI over natten | Metode: fullmakt uten innsyn; tre feil som gjennomgangene ikke fant, fanget av prodtesten (sjekkliste fra KI, gjennomført av meg) |
 | 28 | Lesebredden: anslaget var feil | Feil i KI-anslag, fanget ved måling før endring |
 
 Minimumskravet på fem ble innfridd alt i planleggingsfasen (1–9). Implementasjonsfasen (10–15) har gitt en annen type oppføringer: færre forkastede råd, flere feil i KI-utdata som bare viste seg når jeg testet selv (12, 14), og én avgjørelse om å stoppe et arbeid som ikke ble bedre (15). Feil og svakheter i KI-generert kode føres for seg i [`kodefunn.md`](kodefunn.md), som har 28 funn per 20. november; FR-41 krever minst tre.
