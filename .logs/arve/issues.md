@@ -26,7 +26,7 @@
 - [x] 2026-11-11 [samtalegullsett](998-2026-11-06-09-34-06-samtalegullsett.md) — Bygg flytendringene (FR-3 innlimt uten 3b, FR-13/15 quiz, FR-16 kilde som knapp) og oppdater demotest.mjs (FR-3 bygget 2026-11-12; quiz og øvekort gjenstår, se under)
 - [x] 2026-11-12 [samtalegullsett](998-2026-11-06-09-34-06-samtalegullsett.md) — Bygg quiz (FR-13, FR-15) og øvekort (FR-16) med bmad-build, fra deferred-work.md (løst og rullet ut 2026-11-12)
 - [x] 2026-11-12 [samtalegullsett](998-2026-11-06-09-34-06-samtalegullsett.md) — PRD linje 112 og 899 må samsvare med FR-3 (utsatt fra gjennomgangen) (løst 2026-11-13 i PRD runde 1)
-- [ ] 2026-11-12 [samtalegullsett](998-2026-11-06-09-34-06-samtalegullsett.md) — KI-logg nr. 25 (bmad-build): utviklerens vurdering
+- [x] 2026-11-12 [samtalegullsett](998-2026-11-06-09-34-06-samtalegullsett.md) — KI-logg nr. 25 (bmad-build): utviklerens vurdering (løst 2026-12-05)
 - [ ] 2026-11-12 [samtalegullsett](998-2026-11-06-09-34-06-samtalegullsett.md) — Utsatt fra gjennomgangene: enhetstest av lagreAktivering, axe-sjekk av gjennomsynet via PDF (se deferred-work.md)
 - [ ] 2026-11-13 [designfase](997-2026-11-13-01-23-51-designfase.md) — Lærerkoder: hvordan får en lærer invitasjonskoder til klassen? Landingssiden sier «Har du fått en kode fra læreren?», men PRD-en har ingen lærerpålogging (§2.2)
 - [ ] 2026-11-13 [designfase](997-2026-11-13-01-23-51-designfase.md) — Bårds PRD-tilbakemelding: runde 1 gjort 2026-11-13 (motsigelser, KI-feil, bruksgrenser, FR-47–49). Gjenstår runde 2 før levering: historikk ut av kravene, DK-seksjon for FR-38–43, statustabell per FR, opprydding i §11 pkt. 11 og 14
@@ -57,13 +57,13 @@
 - [x] 2026-11-19 [design-runde-2](994-2026-11-19-14-59-26-design-runde-2.md) — Telefontest: fanenavn med stor tekst, tusjen i VoiceOver, Buddy-merknaden på 320 px med 200 % tekst (løst 2026-11-25: punkt 9–11 OK)
 - [ ] 2026-11-19 [design-runde-2](994-2026-11-19-14-59-26-design-runde-2.md) — Fanene på /ny mangler aria-controls, tabpanel og piltaster (deferred-work.md)
 - [x] 2026-11-19 [mapper-lett](993-2026-11-19-17-01-37-mapper-lett.md) — Rull ut grenen mapper: Neon-migrering 0009 før koden, merge til main og vercel --prod (krever ja) (rullet ut 2026-11-19, main = a15fada)
-- [ ] 2026-11-19 [mapper-lett](993-2026-11-19-17-01-37-mapper-lett.md) — Les og rett KI-logg nr. 25 (skrevet i din stemme av agenten), og vurder å føre inn hva du selv kontrollerte
+- [x] 2026-11-19 [mapper-lett](993-2026-11-19-17-01-37-mapper-lett.md) — Les og rett KI-logg nr. 25 (skrevet i din stemme av agenten), og vurder å føre inn hva du selv kontrollerte (løst 2026-12-05)
 - [x] 2026-11-19 [mapper-lett](993-2026-11-19-17-01-37-mapper-lett.md) — Avgjør om Mapper skal ha egen suksessmetrikk eller et steg i demotesten (§9.5) (løst 2026-11-19: steg 13b og SM-13)
 - [x] 2026-11-19 [mapper-lett](993-2026-11-19-17-01-37-mapper-lett.md) — Test mappene på telefon i prod (løst 2026-11-25: punkt 8 OK, og mappene i Samlinger er striper med fane, bolk 7)
 - [x] 2026-11-20 [vilkaar-og-aldersgrense](992-2026-11-20-00-47-51-vilkaar-og-aldersgrense.md) — Rull ut grenen vilkaar: Neon-migrering 0010 før koden, merge og vercel --prod (krever ja) (rullet ut 2026-11-20, main = dddbfea)
 - [x] 2026-11-20 [vilkaar-og-aldersgrense](992-2026-11-20-00-47-51-vilkaar-og-aldersgrense.md) — Etter utrulling: del 3-test C (feil passord på rad) i prod på nytt, og registrer en ny testkonto i prod (løst 2026-11-25: telefonsjekklistens punkt 1 og 2 OK på iPhone)
-- [ ] 2026-11-20 [vilkaar-og-aldersgrense](992-2026-11-20-00-47-51-vilkaar-og-aldersgrense.md) — Fyll ut «Hva jeg tenker om resultatet» i gjennomgang-innlogging.md
-- [ ] 2026-11-20 [vilkaar-og-aldersgrense](992-2026-11-20-00-47-51-vilkaar-og-aldersgrense.md) — Les KI-logg nr. 26
+- [x] 2026-11-20 [vilkaar-og-aldersgrense](992-2026-11-20-00-47-51-vilkaar-og-aldersgrense.md) — Fyll ut «Hva jeg tenker om resultatet» i gjennomgang-innlogging.md (løst 2026-12-05)
+- [x] 2026-11-20 [vilkaar-og-aldersgrense](992-2026-11-20-00-47-51-vilkaar-og-aldersgrense.md) — Les KI-logg nr. 26 (løst 2026-12-05)
 - [x] 2026-11-20 [design-runde-2](994-2026-11-19-14-59-26-design-runde-2.md) — Rull ut grenen samling-tusj (krever ja) (rullet ut 2026-11-20, main = 3759cd3)
 - [x] 2026-11-23 [design-runde-3](991-2026-11-23-22-32-36-design-runde-3.md) — Bolk 4 (Samlinger på stor skjerm, dra og slipp + «Legg i mappe») og bolk 5 (arbeidsbordet grupperer etter Mappe) gjenstår før kodefrys 27.11 (løst 2026-11-24: rullet ut med bolk 6, main = 2fa5ff2)
 - [x] 2026-11-23 [design-runde-3](991-2026-11-23-22-32-36-design-runde-3.md) — Test i prod på iPhone: forkunnskapsglideren (trykk ytterst på sporet, dra, VoiceOver) og øvekortenes piler, og mappene i Samlinger og på bordet med VoiceOver (sjekklistens punkt 25) (løst 2026-11-25: punkt 4, 12 og 14 OK; glideren hoppet ved drag, rettet i bolk 8 og godkjent i prod, main = 9846a90)

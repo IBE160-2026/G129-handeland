@@ -113,6 +113,9 @@ Tre er fylt ut. Andre sterke kandidater fra [kodefunn.md](kodefunn.md):
 
 ## Hull å tette før du skriver
 
-- **KI-logg nr. 25 og 26** mangler din vurdering (feltene «Hva jeg gjorde» og «Begrunnelse»).
-- **KI-loggen har ingen oppføringer etter 20.11.** Kandidater: nattbolkene med fullmakt (24.11), prodtestene, kodefrysen og lesebredde-anslaget som var feil (28.11).
-- **«Hva jeg tenker om resultatet»** i gjennomgang-innlogging.md står tomt.
+Alle tettet 5.12.2026: KI-loggen 12.11 (bmad-build), nr. 25 (Mapper) og nr. 26 (vilkår) har din vurdering; nye oppføringer 27 (nattfullmakten 24.11) og 28 (lesebredden 28.11); «Hva jeg tenker om resultatet» i gjennomgang-innlogging.md er fylt ut for 19.11 og 23.11.
+
+Stoff som kom fram underveis:
+- **4.2:** avtale framfor samtykke. Du forsto ikke forskjellen fullt ut, men nok til å stole på valget (KI-logg 26). Nattfullmakten: KI både bygget og lagde sjekklisten, og du gjennomførte den (KI-logg 27).
+- **4.2 og 6.1:** agentgjennomganger gir mer tillit fordi gjennomgangsagenten har et rent kontekstvindu (KI-logg 12.11), men tre feil kom likevel gjennom til prodtesten (KI-logg 27).
+- **5.1:** avkrysningen for vilkårene kontrolleres ikke. Den er en ansvarsfordeling, ikke en garanti for at eleven har lest.
