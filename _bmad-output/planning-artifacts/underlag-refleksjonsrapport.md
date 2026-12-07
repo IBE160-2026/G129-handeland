@@ -161,7 +161,7 @@ Faktagrunnlaget med sitater, kilder og lesedatoer ligger i `addendum-lesevenn.md
 
 Det som er et lite tankekors er likevel i hvor stor grad mine data blir lagret og brukt. Det er to sett med regelverk som gjelder, som jeg må forholde meg til: det ene er det som er kommersielt, som er det jeg har drøftet til nå; det andre er de som går på consumer, altså meg som privatperson. **Det later til at jeg er mye mer blottstilt enn det mine brukere vil være.**
 
-Fra vilkårene for forbrukere (Anthropic, 08.10.2025), kommer det frem at hele min samtale (frem til jeg endrer på innstillingene), og utviklingen av dette prosjektet, er data som Anthropic får lov til å trene modellene sine på. I skrivende stund har jeg ikke klart å endre på disse innstillingene, til tross for iherdig leting, og dette er i seg selv et poeng: **er det ikke litt uetisk å fremme det som et valg, men gjøre det lite tilgjengelig?**
+Fra vilkårene for forbrukere (Anthropic, 08.10.2025), kommer det frem at hele min samtale (frem til jeg endrer på innstillingene), og utviklingen av dette prosjektet, er data som Anthropic får lov til å trene modellene sine på. I skrivende stund har jeg ikke klart å endre på disse innstillingene, til tross for iherdig leting, og dette er i seg selv et poeng: **er det ikke litt uetisk å fremme det som et valg, men gjøre det lite tilgjengelig?** *(Knapp funnet og endret 7.12.)*
 
 For lagring av mine data gjelder følgende: «Local session transcripts (from sessions on users' machines, in apps such as Cowork and Claude Code) are stored for 6 years by default, (…)» (Claude Platform Docs, u.d.).
 

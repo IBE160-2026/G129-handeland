@@ -220,4 +220,4 @@ Jeg vurderer risikoen som liten, fordi Fable og Mythos er modellene som beskrive
 ### Hva som fortsatt er åpent
 
 1. **Covered Models-listen er eldre enn modellen vi bruker.** Se forbeholdet i sjekken over. Må kontrolleres på nytt nærmere innlevering.
-2. **Treningsinnstillingen på egen Pro-konto er forsøkt endret uten å lykkes.** Det er dokumentert som et funn i refleksjonen framfor som et hull, og hører i `underlag-refleksjonsrapport.md`.
+2. **Treningsinnstillingen på egen Pro-konto er slått av 7.12.2026.** Den ble ikke funnet i oktober, og det står som et funn i KI-loggen (2026-10-02) og i `underlag-refleksjonsrapport.md`. Knappen ligger under Innstillinger → Personvern.

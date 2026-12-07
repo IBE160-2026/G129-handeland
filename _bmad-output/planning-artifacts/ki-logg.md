@@ -165,6 +165,8 @@ Modellen hadde dessuten selv erklært at den ikke burde være kilde på Anthropi
 2. Om modellen jeg bruker er en «Covered Model» med 30 dagers lagring
 3. Hva treningsinnstillingen på mitt eget Pro-abonnement står på — den styrer utviklingssamtalene, ikke appen, men det hører i det ærlige bildet av hvordan prosjektet ble til
 
+**Oppfølging 7.12.2026:** punkt 3 er løst. Treningsinnstillingen er funnet og slått av, se oppføringen under.
+
 Alle tre skal inn i addendumets seksjon om leverandørvilkår, med URL og dato.
 
 ## 2026-10-02 — FUNN I VERKTØYET: innstillingen jeg ikke fant
@@ -180,6 +182,8 @@ Alle tre skal inn i addendumets seksjon om leverandørvilkår, med URL og dato.
 **Hvorfor dette hører i KI-loggen og ikke bare i rapporten:** det er en observasjon om verktøyet prosjektet er bygget med, gjort under arbeidet, og den er etterprøvbar — en annen kan forsøke det samme. Den sier dessuten noe om grensen for hvor mye kontroll man faktisk har over KI-assistert utvikling, som er noe annet enn hvor mye kontroll vilkårene beskriver.
 
 **Gjenstår:** å undersøke om innstillingene finnes for individuelle kontoer i en annen form, eller bare for organisasjoner.
+
+**Oppfølging 7.12.2026:** Fant knappen under Innstillinger > Personvern. Jeg var sikker på at jeg hadde kikket der før, men at den ikke var der da. Nå var den ganske tilgjengelig, hvis man vet litt hvor man skal lete, men spørsmålet er fremdeles om den burde vært enda lettere å se.
 
 ## 2026-10-07 — FANGET AV MENNESKE: PRD-en manglet et krav som teller 10 prosent
 
@@ -554,7 +558,7 @@ Tjueåtte oppføringer der KI-forslaget ble forkastet, vesentlig endret, ikke go
 | 5 | Omfanget for tekstinnlesing | Teknisk begrunnelse utdatert, og en manglende antakelse avdekket |
 | 6 | Etikk rundt datahåndtering | For tynt dekket, utvidet på eget initiativ |
 | 7 | Vilkårstolkning | Bekreftelse som hvilte på feil grunnlag, fanget ved oppfølgingsspørsmål |
-| 8 | Innstillinger som ikke lot seg finne | Funn om verktøyet, gjort av en oppgave som ikke lyktes |
+| 8 | Innstillinger som ikke lot seg finne | Funn om verktøyet, gjort av en oppgave som ikke lyktes; treningsinnstillingen funnet og slått av 7.12 |
 | 9 | PRD-en manglet kravet om kjørbarhet | Utelatelse i utdataet, fanget av emneansvarlig og ikke av seks gjennomganger |
 | 10 | Prioriteringsprinsippet inn i prompten for fagord | Prompt endret, så modell og annotatør måles mot samme regel |
 | 11 | κ-metoden kunne aldri gi et positivt tall | Feil i KI-skrevet metode, fanget av KI i et senere steg |

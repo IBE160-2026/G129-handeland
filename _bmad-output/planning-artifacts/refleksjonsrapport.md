@@ -212,7 +212,9 @@ Jeg syns at man skal være åpen om KI-bruk. Dette handler ikke om at da automat
 
 I skrivende stund opplever jeg ofte en motvilje mot KI: forfattere mister troverdighet når det kommer frem at de har brukt KI til å skrive bøker, selv om historien i seg selv er god; det høres mer og mer protester mot "KI-aktige" visuelle uttrykk på plakater og bilder. Jeg tror det handler om at mennesker verdsetter tid. Tid er ikke nødvendigvis et uttrykk for kvalitet, men det er et mål på intensjon og oppofring hos den som har laga det, og dette betones i stor grad når man vurderer verdien på noe, og hvor mye tid man selv skal bruke på dette. Eksempelvis kunne en slik tanke vært: "Jeg vil ikke bruke min tid på å lese en bok, når forfatteren ikke har tatt seg tid til å skrive den, uavhengig av kvaliteten på selve historien". 
 
-Dette kan i seg selv være grunnlag til å skjule sin egen KI-bruk, men desto viktigere tror jeg at det er å være åpen om KI-bruk. Mitt håp er at åpenhet kan lede oppmerksomheten over på hvordan vi vurderer verdi, og bort fra en kategorisk tanke om at KI-bruk er positivt eller negativt i seg selv. Så vil kanskje tidsånden etter hver bli mer opptatt av å skjelne mellom KI-bruk og -misbruk, heller enn tilstedeværelse av KI. Selv har jeg valgt å tydeliggjøre KI-ens rolle flere steder, nettopp for bevissgjøringens skyld: 
+Dette kan i seg selv være grunnlag til å skjule sin egen KI-bruk, men desto viktigere tror jeg at det er å være åpen om KI-bruk. Mitt håp er at åpenhet kan lede oppmerksomheten over på hvordan vi vurderer verdi, og bort fra en kategorisk tanke om at KI-bruk er positivt eller negativt i seg selv. Så vil kanskje tidsånden etter hver bli mer opptatt av å skjelne mellom KI-bruk og -misbruk, heller enn tilstedeværelse av KI. 
+
+Dokumentasjonen av KI-bidrag kan sikkert variere. Underveis bør man ordne seg et loggføringssystem nettopp for å dokumentere hvilke refleksjoner som er gjort selv, og hvilke KI står for, og det samme med valg. Og utad så kan det merkes på forskjellige måter. Selv har jeg valgt å tydeliggjøre KI-ens rolle flere steder, nettopp for bevissgjøringens skyld: 
 - I lesevisningen og quizen: «LeseBuddy kan ta feil — teksten er kilden.»
 - Ved fagordforklaringene: «Laget av en språkmodell ut fra teksten. Teksten er kilden — sjekk avsnittet om noe virker rart.»
 
@@ -231,17 +233,16 @@ Mer generelt frykter jeg at KI-bruken stripper bort brukeres evne til å streve,
 
 ### 5.5 Datasikkerhet og personvern
 
-**Hvilke data som ble delt (fakta):**
-- **Med Claude Code under utviklingen:** kildekoden, planleggingsdokumentene, gullsettene og samtalene. Forbrukervilkårene tillater trening som standard, og transkripsjoner lagres i seks år.
-- **Fra appen til Anthropics API:** elevens tekst, svarene i fagsamtalen og bilder av boksider. Det skjer under Commercial Terms, som ikke tillater trening på innholdet. Behandlingsstedet er ikke låst til EU, og standardkontraktene i databehandleravtalen er overføringsgrunnlaget.
-- **I appens egen database (Neon, Frankfurt):** konto, tekster og svar. Bilder lagres ikke, og IP-adressen lagres bare som hash.
-- **Tiltak i appen:** invitasjonskode, aldersgrense 15 år, avtale som behandlingsgrunnlag (ikke samtykke), sletting av konto, innsyn med `data/innsyn.mjs`, tegngrense på 8 000 og inntil fire bilder.
+**Hvilke data som ble delt:**
+- Jeg tror jeg har styrt unna å dele veldig sensitiv informasjon og persondata, men likevel  går det nok an å lage en ganske god profil av meg basert på disse samtalene. 
 
-**Refleksjon:** Det som er et lite tankekors, er i hvor stor grad mine data blir lagret og brukt. Det er to sett med regelverk jeg må forholde meg til: det kommersielle, som gjelder appen, og det for forbrukere, altså meg som privatperson. Det later til at jeg er mye mer blottstilt enn det mine brukere vil være.
+**Risiko:** 
+De potensielle risikoene ved å dele data med KI er at dataene blir lagret og brukt til trening. At de lagres betyr at de kan bli lekket i et evt. dataangrep, og hvis jeg har en samtale om et veldig spesifikt emne med KIen, så er det sjans for at flere sammenhenger i den samtalen kan dukke opp i andre samtaler. Etter vilkårene for forbrukere er hele utviklingen av dette prosjektet data som Anthropic får lov til å trene modellene sine på, fram til jeg klarer å få endret innstillingene. Data fra Claude Code-øktene mine lagres i seks år som utgangspunkt. En tanke som lurer litt er hvordan verden ser ut om seks år, og uforutsigbarheten i at mine data da kan brukes i en slik kontekst den syns jeg er litt guffen.
 
-Etter vilkårene for forbrukere er hele utviklingen av dette prosjektet data som Anthropic får lov til å trene modellene sine på, fram til jeg endrer innstillingene. Jeg har ikke klart å endre disse innstillingene, til tross for iherdig leting, og det er i seg selv et poeng: er det ikke litt uetisk å fremme det som et valg, men gjøre det lite tilgjengelig? Data fra Claude Code-øktene mine lagres i seks år som utgangspunkt. Det er en tanke som lurer på hvordan språkmodeller og verden ser ut om seks år, og uforutsigbarheten i at mine data kan brukes i en slik kontekst, er litt guffen.
+**Sikkerhet:**
+Ikke del informasjon som er sensitiv er vel kanskje det fremste sikkerhetstiltaket jeg kan tenke på.  
 
-De potensielle risikoene ved å dele data med KI er at dataene blir lagret og brukt til trening. At de lagres betyr at de kan bli lekket i et evt. dataangrep, og hvis jeg har en samtale om et veldig spesifikt emne med KIen, så er det sjans for at flere sammenhenger i den samtalen kan dukke opp i andre samtaler. 
+---
 
 ## 6. Teknologiske implikasjoner
 
