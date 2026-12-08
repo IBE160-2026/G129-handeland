@@ -5,9 +5,9 @@
 **Gruppenavn:** G129
 
 **Gruppemedlemmer:**
-- Arve Esteban Handeland - [261484]
+- Arve Esteban Handeland - 261484
 
-**Dato:** [01.12.2026]
+**Dato:** 08.12.2026
 
 ---
 
@@ -269,17 +269,16 @@ Jeg vil likevel legge inn en kommentar med ros og ris for dette kurset:
 ## 8. Vedlegg
 
 - GitHub-repo: <https://github.com/IBE160-2026/G129-handeland> (kodefrys: taggen `kodefrys`)
-- Appen i drift: [URL]
+- Appen i drift: <https://lesevenn.vercel.app> (registrering krever invitasjonskode)
 - KI-logg: [ki-logg.md](ki-logg.md)
 - Promptlogg: [promptlogg.md](promptlogg.md)
 - Kodefunn: [kodefunn.md](kodefunn.md)
 - Promptregister med måletall per versjon: [prompts/REGISTER.md](../../prompts/REGISTER.md)
 - PRD, arkitektur og fremdriftsplan: [prd-lesevenn.md](prd-lesevenn.md), [arkitektur-lesevenn.md](arkitektur-lesevenn.md), [fremdriftsplan.md](fremdriftsplan.md)
 - Demotest ved kodefrys: [maaling/resultater/demotest-2026-11-28.md](../../maaling/resultater/demotest-2026-11-28.md)
-- Skjermbilder: [legg inn]
 
 ---
 
-**Ordantall:** [Ca. antall ord]
+**Ordantall:** Ca. 5 900 ord (ca. 5 800 uten overskrifter og vedlegg)
 
 **Forventet lengde:** 3000-5000 ord (avhengig av gruppestørrelse og prosjektets kompleksitet)
