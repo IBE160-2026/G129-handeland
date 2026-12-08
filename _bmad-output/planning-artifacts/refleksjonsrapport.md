@@ -128,11 +128,11 @@ Det som jeg syns stikker seg aller mest frem som negativt er at det er lett å m
 **Kvalitet og pålitelighet:**
 - For å prøve å bevare litt eierskap i denne prosessen har jeg stilt en del spørsmål underveis, og det har avslørt noen direkte feil i koden, og noen feil i regler, som har krevd mer presiseringer. 
 
-- Feil fasit i quizen (16.10). Jeg testet quiz v1 og meldte: «svaralternativet her misforstår teksten, og sier implisitt at rentene er det samme som terminbeløp. Det ligner på det som står i teksten, men det er jo en vesensforskjell.» Jeg vurderte det som kritisk, fordi det kunne gi en elev en misoppfatning, og det førte til en ny prompt.
+- Feil fasit i quizen (16.10). Jeg testet quiz v1 og meldte: «svaralternativet her misforstår teksten, og sier implisitt at rentene er det samme som terminbeløp. Det ligner på det som står i teksten, men det er jo en vesensforskjell.» Jeg vurderte det som kritisk, fordi det kunne gi en elev en misoppfatning. Resultatet ble en ny prompt (v2) med krav om at det riktige alternativet skal bety det samme som teksten.
 
-- Telefontesten (9.–10.11). Jeg fant to feil i KI-skrevet kode og en rekke svakheter i oppsett og brukervennlighet, hvor jeg påpekte at brukeropplevelsen er det jeg som kan si noe om.
+- Telefontesten (9.–10.11). Jeg fant to feil i KI-skrevet kode: valgt morsmål ble ikke vist før siden ble lastet på nytt, og kort tekst fra bilde stoppet først etter lang venting. Det kom også en rekke svakheter i oppsett og brukervennlighet, hvor jeg påpekte at brukeropplevelsen er det jeg som kan si noe om.
 
-- Fagsamtalen v1 (16.10). Jeg testet seks tilfeller og fant at et riktig svar ble vurdert som «delvis», og at trøsten i svaret ikke virket som trøst.
+- Fagsamtalen v1 (16.10). Jeg testet seks tilfeller og fant at et riktig svar ble vurdert som «delvis», og at trøsten i svaret ikke virket som trøst. Årsaken var at startspørsmålet egentlig var to spørsmål i ett.
 
 - Vilkårene til Anthropic (2.10). KI rettet tolkningen min av vilkårene. Da jeg spurte om det virkelig var så tydelig, kom det fram at den hadde beskrevet Commercial Terms ut fra et annet dokument, uten å ha lest dem selv. Det ble bare funnet fordi jeg spurte en gang til.
 
