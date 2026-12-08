@@ -62,18 +62,18 @@ Jeg har laget **Lesevenn**, som utad heter **LeseBuddy**: en nettapp for lesefor
 **Utfordring 1: Målingene overskrev mine utfylte vurderingsark**
 - Problem: agenten kjørte hele testpakken i stedet for `npm test`, og måleskriptene skrev tomme vurderingsark over dem jeg hadde fylt ut.
 - Løsning: arkene ble hentet tilbake fra git, og målingene skriver nå aldri over et ark som finnes.
-- KI sin rolle: agenten gjorde feilen, oppdaget den selv i `git status`, sa fra og rettet den. Dette var jo litt skummelt, da det kunne ført til en del merarbeid, men jeg opplevde det egentlig som tillitsbyggende at det var KI-en som fant det selv. Jeg hadde nok ikke klart å finne feilen, og måtte kanskje bare lete i git etter versjoner hvor arkene ikke var overskrevet, gitt at jeg hadde klart å konkludere med at det var det som var feilen. Siden vi jevnlig har committet endringer til git, så var det heldigvis ikke så store konsekvenser, men det ble en liten oppvekker til meg om viktigheten av å bruke git, selv med KI-agenter. 
+- KI sin rolle: agenten gjorde feilen, oppdaget den selv i `git status`, sa fra og rettet den. Det var litt skummelt, men jeg opplevde det som tillitsbyggende at KI-en fant det selv. Jeg hadde nok ikke klart å finne feilen, og hadde i beste fall måttet lete i git etter versjoner der arkene ikke var overskrevet. Siden vi jevnlig har committet endringer, ble det heldigvis ikke så store konsekvenser, men det ble en liten oppvekker om viktigheten av å bruke git, selv med KI-agenter.
 
 **Utfordring 2: Koden lovet at IP-adressen ikke ble lagret, men den ble lagret**
 - Problem: en kommentar og en grønn test sa at IP-adressen ikke ble lagret, men innloggingsbiblioteket lagret den i klartekst i telleren for innloggingsforsøk.
 - Løsning: funnet 19. november da vilkårsteksten skulle si hva som lagres. Telleren lagrer nå en hash, og de gamle radene er slettet.
-- KI sin rolle: den KI-skrevne koden og testen inneholdt feilen. Dette opplevdes litt mer som en tilfeldighet at det ble nøstet opp i. Hadde vi ikke gått i gang med vilkårsutviklingen, så hadde det nok ikke blitt funnet, og det overrasker meg litt, når det stod så eksplisitt i forkant at det ikke skulle lagres, og jeg er glad at det ble funnet. 
+- KI sin rolle: den KI-skrevne koden og testen inneholdt feilen. At det ble nøstet opp i, opplevdes mer som en tilfeldighet. Hadde vi ikke laget vilkårene, hadde det nok ikke blitt funnet, og det overrasker meg litt, når det stod så eksplisitt at det ikke skulle lagres.
 
 
 **Utfordring 3: Måling av en ikke-deterministisk modell**
 - Problem: et modellkall gir ikke samme svar to ganger, så fagorduttrekket varierte fra kjøring til kjøring (Jaccard 0,734 mellom kjøringer med ett kall, på en fokusert tekst).
 - Løsning: testene av flyten ble skilt fra målingene av kvalitet, og fagorduttrekket kjøres fem ganger. Et uttrykk beholdes når minst tre av kjøringene fant det (Jaccard 0,865; på en oversiktstekst ble terskelen ikke nådd).
-- KI sin rolle: Her var det i stor grad KI som oppdaget utfordringen, og det ligger jo tett opp mot måten KI er bygget på, som probabilistisk, så jeg syns det var en fin løsning. Så kunne man sikkert kjørt uttrekket enda flere ganger, og stilt høyere krav, men her stolte jeg på KI-ens vurdering om at dette var et bra krysningspunkt mellom reliabilitet og kost. 
+- KI sin rolle: Her var det i stor grad KI som oppdaget utfordringen, og den ligger tett opp mot at KI er probabilistisk, så jeg syns det var en fin løsning. Man kunne sikkert kjørt uttrekket flere ganger og stilt høyere krav, men her stolte jeg på KI-ens vurdering av at dette var et bra krysningspunkt mellom reliabilitet og kost.
 
 
 ### 3.2 Samarbeidsutfordringer
@@ -84,10 +84,10 @@ Prosjektet er gjennomført av én person. De som har bidratt utenfra:
 - en utenforstående leser som vurderte tonen i fagsamtalen;
 - en testbruker (SM-10).
 
-Jeg vil ikke si at det har vært noen særlige utfordringer med noen av disse partene egentlig. De utenforstående har vært veldig behjelpelige og effektive, uten at jeg har måttet mase, så det har gått veldig fint. 
+Det har ikke vært noen særlige utfordringer med noen av disse. De har vært veldig behjelpelige og effektive, uten at jeg har måttet mase.
 
 ### 3.3 KI-spesifikke utfordringer
-Jeg har for det meste brukt Claude Opus 5.5 på medium, og den syns jeg har vært god til å forstå hva jeg mener, og stoppe opp og stille spørsmål hvis jeg har vært inkonsistent eller tvetydig. Likevel er det noen erfaringer med at jeg ikke har vært god nok til å være presis, eller hvor KI-en ikke har klart å forholde seg til all informasjon godt nok (kanskje litt for fullt kontekstvindu), eller at jeg forventer at den skal oppføre seg mer menneskelig enn den klarer.
+Jeg har for det meste brukt Claude Opus 5.5 på medium, og den har vært god til å forstå hva jeg mener, og til å stoppe opp og stille spørsmål når jeg har vært inkonsistent eller tvetydig. Likevel har jeg erfart at jeg ikke har vært presis nok, at KI-en ikke har klart å forholde seg til all informasjonen (kanskje litt for fullt kontekstvindu), og at jeg har forventet at den skal oppføre seg mer menneskelig enn den klarer.
 
 **Eksempler på brukerfeil:**
 - Den antok at appen var laget for ungdomsskoleelever, mens jeg hadde tenkt at den skulle være for videregående elever, men det hadde jeg ikke sagt. 
@@ -137,7 +137,7 @@ Det som stikker seg aller mest frem som negativt, er at det er lett å miste eie
 Det er åpenbart at KI står i veien for læring. Alt som KI-en gjør som jeg ikke gjør, det lærer jeg ikke. Så her handler det jo om å avklare hva som er ønskelig å lære. Det som merkbart var faren er at det er så lett å la være å lære noe, at det trumfer ønsket, fordi det er lettere. Et eksempel er at jeg ønsket å lære om innlogging og hvordan dette fungerte opp mot databasen, men etter et par runder med jobbing gadd jeg ikke mer, og overlot det videre til KI-en.
 
 **Kreativitet og problemløsning:**
-- Det som var stilig var å kunne prøve å beskrive ideer, og så raskt kunne få et resultat som man kan vurdere og videreutvikle ideer, og sånn sett så styrket det kreativiteten. KI-en lagde som regel flere varianter og tolkninger av mine forslag, og det gjorde det også lettere å forkaste ideer uten å måtte bruke lang tid på dem. Det i seg selv er jo litt tveegget: noe kreativitet springer ut fra at man bruker mye tid på å dvele i ideer og bearbeide dem, mens noe kommer fra utvikling og å kunne følge ideene kjapt etter hvert som de kommer. Så i noen tilfeller så vil jeg si at KI-bruken begrenset den kreative tenkningen, mens andre ganger vil jeg tro at det fremmet den. Og i noen tilfeller så ble jeg frarådet å følge opp kreative ideer, som det å koble på Suno for å lage sanger, eller ha fagsamtale på tvers av tekster innad i en mappe. I tillegg klarte ikke KI-en å herme etter menneskelig kreativitet i minneversene, eller rettere sagt definere den til et regelsett, og da ble det til hinder for det kreative uttrykket i applikasjonen (se 3.3, og KI-logg 14 og 15).
+- Det som var stilig, var å kunne beskrive ideer og raskt få et resultat som kan vurderes og videreutvikles, og sånn sett styrket det kreativiteten. KI-en lagde som regel flere varianter og tolkninger av forslagene mine, og det gjorde det lettere å forkaste ideer uten å bruke lang tid på dem. Det er jo litt tveegget: noe kreativitet springer ut fra at man dveler lenge ved ideer og bearbeider dem, mens noe kommer fra å kunne følge ideene kjapt etter hvert som de kommer. Så i noen tilfeller begrenset KI-bruken den kreative tenkningen, mens den andre ganger fremmet den. Noen ganger ble jeg også frarådet å følge opp kreative ideer, som det å koble på Suno for å lage sanger, eller ha fagsamtale på tvers av tekster innad i en mappe. I tillegg klarte ikke KI-en å herme etter menneskelig kreativitet i minneversene, eller rettere sagt definere den til et regelsett, og da ble det til hinder for det kreative uttrykket i applikasjonen (se 3.3, og KI-logg 14 og 15).
 
 ### 4.3 Sammenligning: Med og uten KI
 Hvis jeg skulle gjort det samme arbeidet uten KI så er jeg helt sikker på at resultatet hadde blitt mye dårligere, primært tenker jeg på fire ting:
@@ -179,15 +179,15 @@ Dokumentasjonen av KI-bidrag kan sikkert variere. Underveis bør man ha et loggf
 
 ### 5.3 Påvirkning på læring og kompetanse
 Som jeg drøftet i 4.2: det KI-en gjør for meg, lærer jeg ikke selv. For fremtiden tror jeg at en konsekvens av dette er at man skreller bort behovet for spisset men lavthengende ferdigheter. Enten så blir man en ekspert som har i ansvar å overse og kontrollere større områder, eller så blir man en bruker, som lærer seg metoder for å teste KI-resultater, uten at man nødvendigvis kan så mye om det KI-en har gjort praktisk (som kodingen gjort av KI i dette prosjektet). 
-Mer generelt frykter jeg at KI-bruken stripper bort brukeres evne til å streve, tenke, skape og å være menneske. Hvis oppgavene er veldig komplekse, så trengs det jo at brukeren er til stede i prompting og bruk, men med simple oppgaver så kan KI-en ta det meste av arbeidet, både når det gjelder å huske ting, behandle data, se sammenhenger og ta valg. Hvis man gjør seg avhengig av KI i alle disse prosessene, så skapes jo aldri de nervebanene i hjernen som trengs for å kunne gjøre dette uten KI, og da rokker man jo med noe av det som er å være menneske: "cogito, ergo sum". I verste tenkelige (filosofiske) fall så effektiviserer man seg rett-og-slett bort fra å være et menneske. 
+Mer generelt frykter jeg at KI-bruken stripper bort brukeres evne til å streve, tenke, skape og å være menneske. Komplekse oppgaver krever at brukeren er til stede i prompting og bruk, men med enkle oppgaver kan KI-en ta det meste av arbeidet: huske ting, behandle data, se sammenhenger og ta valg. Gjør man seg avhengig av KI i alle disse prosessene, skapes aldri de nervebanene i hjernen som trengs for å gjøre dette uten KI, og da rokker man ved noe av det som er å være menneske: "cogito, ergo sum". I verste tenkelige (filosofiske) fall effektiviserer man seg rett-og-slett bort fra å være et menneske.
 
 (Men så kan man jo også forholde seg til det som verdens beste lærer, og aktivt bruke KI for å lære seg mer og mer effektivt enn man noen gang har kunnet før. Og kombinerer man det med menneskelig spisskompetanse (og mye KI-kraft), så ser vi at det gjøres fremskritt innenfor matematikken som man aldri hadde trodd skulle gå så fort.)
 
 
 ### 5.4 Arbeidsmarkedet
-- Det hevdes at KI gjør at det blir færre inngangsposisjoner i IT-stillinger: mer behov for seniorer og færre til å ta "drittarbeidet". Samtidig så er det også sett at vibecoding kan etterlate seg sikkerhetshull, eller veldig rotete og potensielt ikke-fungerende kode for store systemer med mange filer, så det vil jo derfor åpne opp rom for ny kompetanse. Jeg tror i alle fall at det ikke vil være mange IT-jobber for folk som konsekvent nekter å bruke KI, dette vil gå altfor mye på bekostning av effektivitet og kvalitet. 
+- Det hevdes at KI gjør at det blir færre inngangsposisjoner i IT-stillinger: mer behov for seniorer og færre til å ta "drittarbeidet". Samtidig kan vibecoding etterlate seg sikkerhetshull, eller rotete og potensielt ikke-fungerende kode i store systemer, og det åpner rom for ny kompetanse. Jeg tror i alle fall ikke det vil være mange IT-jobber for folk som konsekvent nekter å bruke KI, fordi det vil gå altfor mye på bekostning av effektivitet og kvalitet.
 - Jeg tror det vil bli mindre behov for personer med spisskompetanse innenfor ett språk eller en type systemer, og mer behov for personer som vet å feilsøke, vet hvordan man kan teste systemer og være kritisk, vet hvordan man bruker KI på en god måte, og ikke minst viser at man kan tilpasse seg i tider hvor teknologien endres enormt fort. 
-- Det er jo potensial for at det blir mange om beinet, at ting går veldig fort, og at man må kunne gi tilbud på både lav kost og høy kvalitet om man skal være en konsulent. I en KI-drevet verden må man kunne bruke KI, man må vite hvordan man selv er en "leder" som vet å delegere. Så blir det spennende å se om verden blir KI-drevet, eller om det er så dyrt at noen bransjer (f.eks. IT-bransjer) blir byggende helt på KI, mens andre av de som driver med implementering av KI, må ta en helomvending, og gå tilbake til gammel metodikk. 
+- Det er jo potensial for at det blir mange om beinet, at ting går veldig fort, og at man som konsulent må kunne tilby både lav kost og høy kvalitet. I en KI-drevet verden må man kunne bruke KI og vite hvordan man selv er en "leder" som vet å delegere. Så blir det spennende å se om verden blir KI-drevet, eller om det blir så dyrt at noen bransjer (f.eks. IT) bygger helt på KI, mens andre må ta en helomvending og gå tilbake til gammel metodikk.
 
 ### 5.5 Datasikkerhet og personvern
 
@@ -243,7 +243,7 @@ Det kan hende at KI koder mer effektivt og elegant, og med færre kommentarer en
 
 
 ### 7.2 Hva ville dere gjort annerledes?
-- Tekniske valg: Jeg har som sagt ikke så mye teknisk innsikt, så jeg tror ikke jeg ville gjort så mye annerledes, og dette er kanskje fordi jeg ikke har støtt på så veldig store problemer. Hvis noe ville jeg kanskje vurdert en annen løsning enn Vercel, da jeg syns det har vært litt lite intuitivt, ikke har kunnet lagre invitasjonskoder synlig, og ikke hatt et ordentlig testmiljø for f.eks. innloggingsinnstillinger.
+- Tekniske valg: Jeg har ikke så mye teknisk innsikt, så jeg tror ikke jeg ville gjort så mye annerledes, kanskje fordi jeg ikke har støtt på så store problemer. Hvis noe, ville jeg vurdert en annen løsning enn Vercel, som jeg syns har vært litt lite intuitivt: jeg har ikke kunnet lagre invitasjonskoder synlig, og ikke hatt et ordentlig testmiljø for f.eks. innloggingsinnstillinger.
 
 - Bruk av KI: Vært mer presis fra start, om målgruppen og elevenes hverdag (se 3.3). Jeg ville også vært mer proaktiv før utrulling, i stedet for bare å be om den. I tillegg ville jeg nok prøvd meg oftere på å slippe tømmene og la KI-en jobbe over lengre perioder selv. 
 - Samarbeid og organisering: Ingen særlige utfordringer (se 3.2).
