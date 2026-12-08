@@ -269,7 +269,7 @@ Jeg vil likevel legge inn en kommentar med ros og ris for dette kurset:
 ## 8. Vedlegg
 
 - GitHub-repo: <https://github.com/IBE160-2026/G129-handeland> (kodefrys: taggen `kodefrys`)
-- Appen i drift: <https://lesevenn.vercel.app> (registrering krever invitasjonskode)
+- Appen i drift: <https://lesevenn.vercel.app> (registrering krever invitasjonskode, se [TIL-SENSOR.md](../../TIL-SENSOR.md))
 - KI-logg: [ki-logg.md](ki-logg.md)
 - Promptlogg: [promptlogg.md](promptlogg.md)
 - Kodefunn: [kodefunn.md](kodefunn.md)

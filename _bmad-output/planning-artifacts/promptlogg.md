@@ -12,7 +12,7 @@ Hver prompt jeg har skrevet til Claude Code i IBE160-prosjektet, **ordrett**, me
 
 Systemmeldinger fra verktøyet og innholdet i vedlegg er utelatt; lange innlimte tekster er kortet ned. Nøkler og passord fjernes automatisk.
 
-**631 prompter i 61 økter**, 2026-09-17 til 2026-12-08.
+**632 prompter i 61 økter**, 2026-09-17 til 2026-12-08.
 
 ---
 
@@ -4033,7 +4033,11 @@ Systemmeldinger fra verktøyet og innholdet i vedlegg er utelatt; lange innlimte
 
 > Endre til behandling
 
-<details><summary>Commits i økta (16)</summary>
+**13:45**
+
+> Flott! Jeg ønsker også at ud legger til en md fil i repoet, som heter noe sånt som: til sensor, hvor du legger lenke til appen og innloggingskode: lese-gvr2a7
+
+<details><summary>Commits i økta (17)</summary>
 
 - `9d84f5b` Refleksjonsrapport: Arves tekst til 5.5, 6 og 7
 - `41c64c7` Refleksjonsrapport: kutt i faktadelene (7660 -> 6730 ord) og rettede skrivefeil
@@ -4051,5 +4055,6 @@ Systemmeldinger fra verktøyet og innholdet i vedlegg er utelatt; lange innlimte
 - `e273a91` Refleksjonsrapport ferdigstilt: dato, studentnummer, prod-URL og ordtall; skjermbildeplassholder fjernet
 - `9d4418a` Logg: refleksjonsrapport
 - `397afdc` Gjennomgang-innlogging: «behandlig» rettet til «behandling»
+- `a7e21ab` TIL-SENSOR.md: lenke til appen, invitasjonskode og veiviser til dokumentasjonen; pekt til fra README
 
 </details>
