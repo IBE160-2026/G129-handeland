@@ -73,6 +73,8 @@
 - [x] 2026-11-24 [design-runde-3](991-2026-11-23-22-32-36-design-runde-3.md) — Skjermleser på PC: «Legg i mappe» leses med valg, «alt med» og meldingen etter sending (sjekklistens punkt 10) (løst 2026-11-28: godkjent av Arve før kodefrysen)
 - [ ] 2026-11-24 [design-runde-3](991-2026-11-23-22-32-36-design-runde-3.md) — Feilveien i draget (full mappe, nettfeil) og «Legg i mappe» uten JavaScript er ikke testet i nettleseren (deferred-work.md)
 - [ ] 2026-11-25 [design-runde-3](991-2026-11-23-22-32-36-design-runde-3.md) — E2: sjekken for sidelengs rulling sammenligner scrollWidth med innerWidth i en isMobile-kontekst og kan bomme (deferred-work.md)
-- [ ] 2026-11-28 [kodefrys](990-2026-11-28-11-16-40-kodefrys.md) — Refleksjonsrapporten: skriv ✍️-feltene, fyll inn Student-ID, leveringsdato, prod-URL og skjermbilder, slett 📎-linjene
+- [x] 2026-11-28 [kodefrys](990-2026-11-28-11-16-40-kodefrys.md) — Refleksjonsrapporten: skriv ✍️-feltene, fyll inn Student-ID, leveringsdato, prod-URL og skjermbilder, slett 📎-linjene (løst 2026-12-08)
 - [ ] 2026-11-28 [kodefrys](990-2026-11-28-11-16-40-kodefrys.md) — Beskriv de fire kjente begrensningene i dokumentasjonen (error.tsx, sperre per IP, ARIA på /ny-fanene, feilveien i draget)
 - [ ] 2026-11-28 [kodefrys](990-2026-11-28-11-16-40-kodefrys.md) — Se over lesevisningen i prod på PC i Normal, Stor og Ekstra stor (lesebredde, 3fd539e)
+- [ ] 2026-12-08 [refleksjonsrapport](988-2026-12-08-13-36-54-refleksjonsrapport.md) — Skjermbilder i vedlegget (valgfritt): må tas på nytt hvis de skal med
+- [ ] 2026-12-08 [refleksjonsrapport](988-2026-12-08-13-36-54-refleksjonsrapport.md) — Skrivefeil «behandlig» i gjennomgang-innlogging.md linje 107 (Arve avgjør)
