@@ -87,7 +87,7 @@ Prosjektet er gjennomført av én person. De som har bidratt utenfra:
 Det har ikke vært noen særlige utfordringer med noen av disse. De har vært veldig behjelpelige og effektive, uten at jeg har måttet mase.
 
 ### 3.3 KI-spesifikke utfordringer
-Jeg har for det meste brukt Claude Opus 5.5 på medium, og den har vært god til å forstå hva jeg mener, og til å stoppe opp og stille spørsmål når jeg har vært inkonsistent eller tvetydig. Likevel har jeg erfart at jeg ikke har vært presis nok, at KI-en ikke har klart å forholde seg til all informasjonen (kanskje litt for fullt kontekstvindu), og at jeg har forventet at den skal oppføre seg mer menneskelig enn den klarer.
+Jeg har for det meste brukt Claude Opus 5.5 på middels innsatsnivå (effort: medium), og den har vært god til å forstå hva jeg mener, og til å stoppe opp og stille spørsmål når jeg har vært inkonsistent eller tvetydig. Likevel har jeg erfart at jeg ikke har vært presis nok, at KI-en ikke har klart å forholde seg til all informasjonen (kanskje litt for fullt kontekstvindu), og at jeg har forventet at den skal oppføre seg mer menneskelig enn den klarer.
 
 **Eksempler på brukerfeil:**
 - Den antok at appen var laget for ungdomsskoleelever, mens jeg hadde tenkt at den skulle være for videregående elever, men det hadde jeg ikke sagt. 
