@@ -77,4 +77,4 @@
 - [ ] 2026-11-28 [kodefrys](990-2026-11-28-11-16-40-kodefrys.md) — Beskriv de fire kjente begrensningene i dokumentasjonen (error.tsx, sperre per IP, ARIA på /ny-fanene, feilveien i draget)
 - [ ] 2026-11-28 [kodefrys](990-2026-11-28-11-16-40-kodefrys.md) — Se over lesevisningen i prod på PC i Normal, Stor og Ekstra stor (lesebredde, 3fd539e)
 - [ ] 2026-12-08 [refleksjonsrapport](988-2026-12-08-13-36-54-refleksjonsrapport.md) — Skjermbilder i vedlegget (valgfritt): må tas på nytt hvis de skal med
-- [ ] 2026-12-08 [refleksjonsrapport](988-2026-12-08-13-36-54-refleksjonsrapport.md) — Skrivefeil «behandlig» i gjennomgang-innlogging.md linje 107 (Arve avgjør)
+- [x] 2026-12-08 [refleksjonsrapport](988-2026-12-08-13-36-54-refleksjonsrapport.md) — Skrivefeil «behandlig» i gjennomgang-innlogging.md linje 107 (Arve avgjør) (løst 2026-12-08)
