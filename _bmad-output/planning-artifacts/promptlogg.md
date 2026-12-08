@@ -12,7 +12,7 @@ Hver prompt jeg har skrevet til Claude Code i IBE160-prosjektet, **ordrett**, me
 
 Systemmeldinger fra verktøyet og innholdet i vedlegg er utelatt; lange innlimte tekster er kortet ned. Nøkler og passord fjernes automatisk.
 
-**630 prompter i 61 økter**, 2026-09-17 til 2026-12-08.
+**631 prompter i 61 økter**, 2026-09-17 til 2026-12-08.
 
 ---
 
@@ -4029,7 +4029,11 @@ Systemmeldinger fra verktøyet og innholdet i vedlegg er utelatt; lange innlimte
 
 > Hva er behandlig?
 
-<details><summary>Commits i økta (15)</summary>
+**13:42**
+
+> Endre til behandling
+
+<details><summary>Commits i økta (16)</summary>
 
 - `9d84f5b` Refleksjonsrapport: Arves tekst til 5.5, 6 og 7
 - `41c64c7` Refleksjonsrapport: kutt i faktadelene (7660 -> 6730 ord) og rettede skrivefeil
@@ -4046,5 +4050,6 @@ Systemmeldinger fra verktøyet og innholdet i vedlegg er utelatt; lange innlimte
 - `969fd4e` Refleksjonsrapport 3.3: forklart innsatsnivået (effort: medium)
 - `e273a91` Refleksjonsrapport ferdigstilt: dato, studentnummer, prod-URL og ordtall; skjermbildeplassholder fjernet
 - `9d4418a` Logg: refleksjonsrapport
+- `397afdc` Gjennomgang-innlogging: «behandlig» rettet til «behandling»
 
 </details>

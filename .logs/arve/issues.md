@@ -78,3 +78,4 @@
 - [ ] 2026-11-28 [kodefrys](990-2026-11-28-11-16-40-kodefrys.md) — Se over lesevisningen i prod på PC i Normal, Stor og Ekstra stor (lesebredde, 3fd539e)
 - [ ] 2026-12-08 [refleksjonsrapport](988-2026-12-08-13-36-54-refleksjonsrapport.md) — Skjermbilder i vedlegget (valgfritt): må tas på nytt hvis de skal med
 - [x] 2026-12-08 [refleksjonsrapport](988-2026-12-08-13-36-54-refleksjonsrapport.md) — Skrivefeil «behandlig» i gjennomgang-innlogging.md linje 107 (Arve avgjør) (løst 2026-12-08)
+- [ ] 2026-12-08 [refleksjonsrapport](988-2026-12-08-13-36-54-refleksjonsrapport.md) — Invitasjonskoden står i TIL-SENSOR.md i et offentlig repo: bytt LESEVENN_INVITASJONSKODE i Vercel etter sensur (dagstaket på 30 kr begrenser kostnaden fram til da)
