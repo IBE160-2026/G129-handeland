@@ -4,7 +4,7 @@ Gruppeprosjekt i **IBE160 Programmering med KI** ved Høgskolen i Molde, høsten
 
 Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og kvalitetssikring med KI.
 
-**Sensor:** lenke til appen, invitasjonskode og hvor dokumentasjonen ligger står i [TIL-SENSOR.md](TIL-SENSOR.md).
+**Sensor:** refleksjonsrapporten ligger i [refleksjonsrapport.md](_bmad-output/planning-artifacts/refleksjonsrapport.md). Lenke til appen, invitasjonskode og oversikt over dokumentasjonen står i [TIL-SENSOR.md](TIL-SENSOR.md).
 
 ## Medlemmer
 
@@ -81,6 +81,7 @@ Alt planleggingsmateriale ligger i [`_bmad-output/planning-artifacts/`](_bmad-ou
 
 | Fil | Innhold |
 |---|---|
+| `refleksjonsrapport.md` | **Refleksjonsrapporten** |
 | `product-brief-lesevenn.md` | Hvorfor appen finnes, hvem den er for, og hva som er med i v1 |
 | `prd-lesevenn.md` | Kravspesifikasjon, 43 funksjonskrav med testbare konsekvenser |
 | `arkitektur-lesevenn.md` | Arkitekturspine, 20 bindende invarianter |
@@ -90,7 +91,8 @@ Alt planleggingsmateriale ligger i [`_bmad-output/planning-artifacts/`](_bmad-ou
 | `promptlogg.md` | Hver prompt til Claude Code, ordrett, med commitene fra samme økt. Generert av `ki-okter/lag-promptlogg.mjs` |
 | `annotering.md` | Oppskrift for gullsettet: utvalg, annotering, måling, Cohens κ (FR-8) |
 | `kodefunn.md` | Feil og svakheter funnet i KI-generert kode, med hvordan (FR-41) |
-| `underlag-refleksjonsrapport.md` | Råstoff til refleksjonsrapporten |
+| `underlag-refleksjonsrapport.md` | Arbeidsdokument: råstoff fra planleggingsfasen, ikke rapporten |
+| `kildekart-refleksjonsrapport.md` | Arbeidsdokument: pekere til kildene for hver del, ikke rapporten |
 | `addendum-lesevenn.md` | Emnekontekst, teknologivurderinger, forkastede alternativer |
 | `tilbakemelding-product-brief.md` | Tilbakemelding fra emneansvarlig, 06.10.2026 |
 | `reviews/` | Gjennomganger av arkitekturspinen |
