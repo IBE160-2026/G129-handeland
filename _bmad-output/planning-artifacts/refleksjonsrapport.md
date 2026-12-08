@@ -234,36 +234,46 @@ Mer generelt frykter jeg at KI-bruken stripper bort brukeres evne til å streve,
 ### 5.5 Datasikkerhet og personvern
 
 **Hvilke data som ble delt:**
-- Jeg tror jeg har styrt unna å dele veldig sensitiv informasjon og persondata, men likevel  går det nok an å lage en ganske god profil av meg basert på disse samtalene. 
+- Jeg tror jeg har styrt unna å dele veldig sensitiv informasjon og persondata, men likevel  går det nok an å lage en ganske god profil av meg basert på disse samtalene. Persondata som tanker og kanskje verdier, spørsmål vedr. utvikling og bruk, samt de spørsmålene som har blitt en del av datasettet for å utvikle appen: alt blir jo samlet og lagret av KI. 
 
 **Risiko:** 
-De potensielle risikoene ved å dele data med KI er at dataene blir lagret og brukt til trening. At de lagres betyr at de kan bli lekket i et evt. dataangrep, og hvis jeg har en samtale om et veldig spesifikt emne med KIen, så er det sjans for at flere sammenhenger i den samtalen kan dukke opp i andre samtaler. Etter vilkårene for forbrukere er hele utviklingen av dette prosjektet data som Anthropic får lov til å trene modellene sine på, fram til jeg klarer å få endret innstillingene. Data fra Claude Code-øktene mine lagres i seks år som utgangspunkt. En tanke som lurer litt er hvordan verden ser ut om seks år, og uforutsigbarheten i at mine data da kan brukes i en slik kontekst den syns jeg er litt guffen.
+De potensielle risikoene ved å dele data med KI er at dataene blir lagret og brukt til trening. At de lagres betyr at de kan bli lekket i et evt. dataangrep, og hvis jeg har en samtale om et veldig spesifikt emne med KIen, så er det sjans for at flere sammenhenger i den samtalen kan dukke opp i andre samtaler. Etter vilkårene for forbrukere er hele utviklingen av dette prosjektet data som Anthropic får lov til å trene modellene sine på. Nå i innspurten fant jeg endelig knappen som gjør at jeg kan huke av at dataene mine ikke skal trenes på, hvis nye modeller har blitt trent i det tidsrommet, vil dataene mine være en del av det treningssettet. Data fra Claude Code-øktene mine lagres i seks år som utgangspunkt. En tanke som lurer, som jeg synes er litt guffen, er at vi ikke aner hvordan verden ser ut om seks år (i alle fall med den voldsomme utviklingen som skjer teknologisk), og om mine data da kan bli brukt i en slik kontekst. 
 
 **Sikkerhet:**
-Ikke del informasjon som er sensitiv er vel kanskje det fremste sikkerhetstiltaket jeg kan tenke på.  
+Å ikke dele informasjon som er sensitiv er vel kanskje det fremste sikkerhetstiltaket jeg kan tenke på når det gjelder eget bruk. Hvis man slipper KIen løs på maskinen må man da også være påpasselig med hvilke filer/mapper man gir den tillatelse til å jobbe i, og hvilke typer kommandoer den får lov til å kjøre. Man ønsker at den skal ha muligheten til å være autonom, men ikke at den skal kunne slette harddisken uten videre. 
+
+Med tanke på sikkerhet i det man bruker KIen til, så må man tenke på hvilke oppgaver man overlater til KIen, og hvilke man skal gjøre selv (commits vs. utrulling f.eks.). I tillegg, som jeg har sagt tidligere, er det å ettergå og vurdere KIens arbeid viktig for sikkerheten i det man lager.
 
 ---
 
 ## 6. Teknologiske implikasjoner
 
 ### 6.1 Kodekvalitet og vedlikehold
-Kvaliteten har jeg vurdert i 4.1 (Kvalitet på koden). Som novise kan jeg ikke selv vurdere koden, men jeg ser ingen grunn til at den skal være av lav kvalitet, og KI-en fant og rettet flere hull underveis.
+Inntrykk jeg har fått er at KI er ganske god på forholde seg til moderne standarder når det kommer til koding. Dette taler for lettere vedlikehold, fordi utgangspunktet ikke er utdatert fra start. 
+Det som taler imot er hvis koden skal bygges mye ut med tiden. Bare i min kode har det skjedde flere ganger at KIen ikke klarer å holde kontroll på alle dokumenter og lovnader (se Funn 25, 27 og 28), noe som kan peke på at dokumentasjon og kode divergerer over tid. 
 
-✍️ [Vedlikehold: kunne du eller andre videreutviklet appen uten KI?]
+Om KI-kode er like forståelig som menneskeskrevet kode handler jo om hvem som skal forstå koden, og evt. hvilken menneskeskrevet kode det er snakk om. Hvis det er en KI som skal lese koden, kan det godt være at den finner koden lettere å jobbe med enn en menneskeskrevet kode, og visa verca. Mennesker skriver kanskje mer konsise og målrettede kommentarer i koden siden, mens KI-er ikke alltid klarer å vurdere hva et menneske kan trenge hjelp til å catche, og hva som er innlysende, slik at betoning blir rar. 
 
-> 📎 Gjenbrukt fra: 4.1. Underlag til vedlikehold: README-testen (`npm run sjekk:readme`) viser at andre kan kjøre appen uten dine nøkler.
+Det kan jo hende at KI koder mer effektivt og mer elegant, og med færre kommentarer enn det mennesker gjør, og at det gjør det vanskeligere å debugge. I oppgaven så stod jeg for å debugge etter utrulling, ved å teste funksjonaliteter på flater KI-en ikke har tilgang til, teste ulike scenarioer, eller vurdere ting som KI ikke kan vite, som om utseende er distraherende eller ei. I tillegg ble det brukt sub-agenter med rene kontekstvinduer for å lete etter feil, noe de fant. Så en slik arbeidsfordeling vil kanskje være det som er fremtiden. 
 
 ### 6.2 Standarder og beste praksis
-Den viktigste praksisen jeg tar med meg, er at koden gjennomgås av agenter som ikke har skrevet den. Det var noe som foreleser og KI selv anbefalte, og det gir meg mer tillit, fordi de kan vurdere ting uten et tilklusset kontekstvindu. Det var en av dem som fant feilen med sjekkskriptene (kodefunn 27). Samtidig kom tre feil gjennom gjennomgangene og ble først funnet i prodtesten (KI-logg 27), så gjennomgang erstatter ikke testing.
+- Det vet jeg ikke, men jeg tror KI-er trenes på industristandarder, så for mindre kodebiter tror KI jobber ut fra best praksis. Så kan det jo hende at standarder oppdateres i tidsrommet hvor KI-en trenes (og ikke jobber på oppdaterte data), og da vil de ikke være bruke de beste praksisene, selv om de er helt nye, og må således bruke internett for å søke seg opp.
+  
+- KI sier selv at den har foreslått utdaterte ting, men at den har fanget en del selv, fordi arkitekturfasen krever sjekk opp mot nett. Eksempler:
+- KI er trent med gammeldags tekstgjenkjenning, og sa da at bildeinnlesing krever egne ting, mens det nå er en del av modellen med samme API-kall. 
+- Next.js 16 har døpt om middleware til proxy.ts. Alle oppskrifter for versjon 15 og eldre bruker det gamle navnet, og det er de KI-en har lært av.
+- Agentens hypotese var at temperatur 0 ville gjøre modellen mer stabil. Men temperature er fjernet på modellen appen bruker, og API-et svarte med feilen «temperature is deprecated for this model». Hypotesen var bygget på hvordan eldre modeller virket.
+  
+- Det var noen tilfeller hvor KIen gjorde feil, på bagrunn av utdatert trening, men hvor det ble fanget opp som en del av prosessen i rammeverket. Uten rammeverket ville dette kanskje vært vanskeligere å catche, og jeg ville ha måttet ha øynene oppe for slike ting selv. 
 
-> 📎 Gjenbrukt fra: KI-logg 2026-11-12 og 2026-11-24. Siste setning er agentens kobling; stryk hvis du er uenig. Underlag ellers: `prompts/gjeldende.json` (`_om_tenkning`), kodefunn 3, 4 og 28.
 
 ### 6.3 Fremtidig utvikling
-Mappe-funksjonen har fortsatt potensial for videreføring. Andre ideer jeg ble frarådet å følge opp, var å koble på Suno for å lage sanger, og å ha fagsamtale på tvers av tekster i en mappe.
 
-✍️ [Hva ville du prioritert, og hvordan tror du KI-verktøyene vil endre seg?]
+- Jeg tror den vil prege hele bransjen og at alle kommer til å bruke KI, kanksje spesielt for å få rammene på plass i større prosjekter, men også for å lære nye språk, modellere ting kjapt for å vurdere retninger. 
+  
+- Det å finne måter å jobbe på, hvor man kvalitetssikrer, men ikke står i veien for produktivitet og effektivitet. Så dette vil jo være summen av kunnskaper, som å bruke de fire pillarene bevisst, ikke fylle opp kontekstvindu, bruke egnet effort, gi "de riktige" tillatelse, og mer genrelle kompetanser som feilsøking, og å lage mål.
 
-> 📎 Gjenbrukt fra: 2.4 (mappe-muligheter) og 4.2 (Kreativitet og problemløsning).
+- Jeg syns det har vært en veldig stilig måte å jobbe på, hvor KI-bruken har muliggjort ting som jeg aldri hadde fått til uten. Min største anbefaling er å stille masse spørsmål underveis til valg den tar og konklusjoner den lander på, og samtidig gi den frihet til å jobbe uforstyrret sekvensielt i perioder, slik at ikke den menneskelige faktoren begrenser alt for mye. 
 
 ---
 
@@ -271,29 +281,29 @@ Mappe-funksjonen har fortsatt potensial for videreføring. Andre ideer jeg ble f
 
 ### 7.1 Viktigste lærdommer
 1. Hvor vanskelig det er å finne balansen mellom å delegere arbeidsoppgaver til KI og å være bevisst og ivareta mitt eget ansvar i arbeidet (se 4.4).
-2. Hvordan brukeropplevelsen er, kan ikke maskinen si på mine vegne. Testingen på telefon og PC fant feil og svakheter som ingen av KI-ens tester fant.
+2. Konkrete verktøy, som de fire søylene og å tenke over kontekstvinduet.
 3. Viktigheten av å bruke git aktivt og committe endringer forløpende, også med KI-agenter.
 
-> 📎 Gjenbrukt fra: 4.4, KI-logg 2026-11-09 til 10 (telefontesten) og 2026-11-09 (overskrevne ark).
 
 ### 7.2 Hva ville dere gjort annerledes?
-- Tekniske valg: ✍️
-- Bruk av KI: Vært mer presis fra start. KI-en antok at appen var for ungdomsskolen og foreslo å droppe bildeinnlesing, fordi jeg ikke hadde sagt at målgruppen var videregående, eller at de fleste elever har papirbøker (se 3.3). Jeg ville også vært mer proaktiv før utrulling, i stedet for bare å be om den.
+- Tekniske valg: Jeg har som sagt ikke så mye teknisk innsikt, så jeg tror ikke jeg ville gjort så mye annerledes, og dette er kanskje fordi jeg ikke har støtt på så veldig store problemer. Hvis noe ville jeg kanskje vurdert en annen løsning enn Vercel, da jeg syns det har vært litt lite intuitiv, ikke har kunnet lagre invitasjonskoder synlig, og ikke hatt et ordentlig  testmiljø  for f.eks. innloggingsinnstillinger.
+
+- Bruk av KI: Vært mer presis fra start. KI-en antok at appen var for ungdomsskolen og foreslo å droppe bildeinnlesing, fordi jeg ikke hadde sagt at målgruppen var videregående, eller at de fleste elever har papirbøker (se 3.3). Jeg ville også vært mer proaktiv før utrulling, i stedet for bare å be om den. I tillegg ville jeg nok prøvd meg oftere på å slippe tømmene og la KI-en jobbe over lengre perioder selv. 
 - Samarbeid og organisering: Ingen særlige utfordringer (se 3.2).
 
-> 📎 Gjenbrukt fra: 3.3, 3.2 og KI-logg 2026-11-09 (utrulling uten å si hva som fulgte med).
 
 ### 7.3 Anbefalinger
 - Råd om effektiv bruk av KI: Gi konteksten tidlig: målgruppe, brukernes hverdag og vurderingskriteriene. Be om en oversikt over alt som rulles ut i hver runde, i stedet for å bare be om utrulling.
-- Fallgruver å unngå: Å godkjenne ting blindt og stole på KI-ens forklaringer uten å sjekke kilder og grunnlag selv. Og at det er så lett å la være å lære noe at det trumfer ønsket om å lære (se 4.2).
-- Beste praksis dere oppdaget: Spør en gang til. Både Commercial Terms og fellen i spørsmålet om toppdomener ble avslørt fordi jeg stilte et oppfølgingsspørsmål. Test selv, og la agenter som ikke har skrevet koden, gjennomgå den (se 6.2).
-
-> 📎 Gjenbrukt fra: 3.3, 4.2, 6.2 og KI-logg 2026-11-09 (utrulling) og 2026-11-06 (toppdomener). «Gi konteksten tidlig» er agentens oppsummering av 3.3; sjekk at du står inne for formuleringen.
+- Fallgruver å unngå: Å godkjenne ting blindt og stole på KI-ens forklaringer uten å sjekke kilder og grunnlag selv. Og at det er så lett å la være å lære noe at det trumfer ønsket om å lære. 
+- Beste praksis dere oppdaget: Spør en gang til. Både Commercial Terms og fellen i spørsmålet om toppdomener ble avslørt fordi jeg stilte et oppfølgingsspørsmål. Test selv, og la agenter som ikke har skrevet koden, gjennomgå den.
 
 ### 7.4 Personlig refleksjon (individuelt)
 
-**Arve Esteban Handeland:**
-✍️
+Siden jeg jobber alene er hele dette dokumentet en stor personlig refleksjon, og jeg ser lite nytteverdi i å prøve å gjengi et allerede for stort dokument her. 
+
+En kommentar vil jeg likevel legge inn en kommentar med ros og ris for dette kurset:
+1) Jeg syns det hvar vært gøy og lærerikt (både å jobbe med og følge i forelesninger). 
+2) Jeg syns denne refleksjonsrapport-malen føles veldig KI-generert ut. Her er det lagt opp til at man må gjenta seg selv flere ganger, synse om ting en ikke har fått veldig mye grunnlag for å svare på, og den arbeidsmegden det legges opp til her samsvarer ikke med forventningen om 3000-5000 ord. 
 
 ---
 

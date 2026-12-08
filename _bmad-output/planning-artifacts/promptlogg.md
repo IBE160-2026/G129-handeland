@@ -12,7 +12,7 @@ Hver prompt jeg har skrevet til Claude Code i IBE160-prosjektet, **ordrett**, me
 
 Systemmeldinger fra verktøyet og innholdet i vedlegg er utelatt; lange innlimte tekster er kortet ned. Nøkler og passord fjernes automatisk.
 
-**603 prompter i 60 økter**, 2026-09-17 til 2026-12-07.
+**610 prompter i 61 økter**, 2026-09-17 til 2026-12-08.
 
 ---
 
@@ -3884,8 +3884,45 @@ Systemmeldinger fra verktøyet og innholdet i vedlegg er utelatt; lange innlimte
 
 > Nå fant jeg knappen for å skru av at mine data kan brukes til å trene opp agenter. Da bør jeg endre de stedene hvor jeg tidligere har sagt at den ikke ble funnet. Jeg husker ikke hvilke dokument jeg skrev det i, men kan du finne de aktuelle plassene, og legge dem frem, slik at jeg enkelt kan endre dem ut fra kontekst?
 
-<details><summary>Commits i økta (1)</summary>
+**23:38**
+
+> 2: endre, og før dagens dato.
+> 3: Legg til oppfølging.
+> 4: "Oppfølging 7.12.2026: Fant knappen under innstillinger>personvern. Jeg var sikker på at jeg hadde kikket der før, men at den ikke var der da. Nå var den ganske tilgjengelig, hvis man vet litt hvor man skal vite, men spørsmålet er fremdeles om den burde vært enda lettere å se"
+> 5:endre
+> 6: I underlag kan du legge inn følgende kommentar: "knapp funnet og endret 7.12)
+
+**23:46**
+
+> vurder 5.5. nå
+
+**23:53**
+
+> Svar på de første hjelpespørsmålene i 6.1
+
+<details><summary>Commits i økta (2)</summary>
 
 - `219bfd9` Refleksjonsrapport: Arves tekst til 5.1–5.5
+- `6ddd910` Treningsinnstillingen funnet og slått av 7.12: oppfølging i KI-logg, addendum og underlag
 
 </details>
+
+---
+
+## 2026-12-08 · økt `cedf4615` · claude-opus-5-5
+
+**08:39**
+
+> 6.2. Har vi noen eksempler på hvor ki foreslo dårlige utdaterte løsninger i mine notater eller i ki-logg?
+
+**10:14**
+
+> Hva tror du 7.2: "tekniske valg" innebærer?
+
+**10:21**
+
+> Kan du nå lese gjennom hele 6 og 7 og vurdere dem?
+
+**10:24**
+
+> Se på ny
